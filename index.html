@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="大耳狗手帳" />
-  <title>大耳狗☁️雲朵生活旅遊記帳手帳</title>
+  <title>Kevin and Yuki 專屬手帳 ☁️</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700;900&display=swap" rel="stylesheet">
@@ -40,7 +40,7 @@
       document.head.appendChild(appleIcon);
 
       const manifest = {
-        name: '大耳狗☁️雲朵生活旅遊記帳手帳',
+        name: 'Kevin and Yuki 專屬手帳',
         short_name: '大耳狗手帳',
         description: '家人專屬的雲朵行事曆、經期記錄、旅遊規劃與分帳記帳本',
         start_url: './index.html',
@@ -350,6 +350,17 @@ button, .item, .day, .trip-top, .plan { -webkit-user-select: none; user-select: 
   .pill.period { display: none; }
   .day { padding-bottom: 5px; }
 }
+.anim-title { margin: 8px 0 8px; font-size: 28px; font-weight: 900; line-height: 1.2; position: relative; z-index: 1; cursor: pointer; letter-spacing: .5px; }
+.tw { display: inline-block; margin: 0 5px; white-space: nowrap; }
+.tl { display: inline-block; text-shadow: 0 2px 0 #fff, 0 0 12px rgba(255,255,255,.9), 0 3px 8px rgba(74,144,226,.25);
+  animation: tlpop .7s cubic-bezier(.3,1.7,.5,1) calc(var(--i) * .07s) both, tlwave 2.8s ease-in-out calc(1.4s + var(--i) * .1s) infinite; }
+.tw.k .tl { color: #2B95E8; } .tw.y .tl { color: #FF6B8B; }
+.tw.a .tl { color: #7A8B99; font-size: .62em; font-style: italic; font-weight: 700; }
+[data-theme="dark"] .tl { text-shadow: 0 2px 8px rgba(0,0,0,.45); }
+[data-theme="dark"] .tw.k .tl { color: #7CC6FE; } [data-theme="dark"] .tw.y .tl { color: #FFB3C6; } [data-theme="dark"] .tw.a .tl { color: #C4D4E2; }
+@keyframes tlpop { from { opacity: 0; transform: translateY(16px) scale(.4) rotate(-12deg); } to { opacity: 1; transform: none; } }
+@keyframes tlwave { 0%, 55%, 100% { transform: translateY(0); } 25% { transform: translateY(-7px) rotate(-3deg); } }
+@media (max-width: 380px) { .anim-title { font-size: 24px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
@@ -374,7 +385,8 @@ button, .item, .day, .trip-top, .plan { -webkit-user-select: none; user-select: 
         <path d="M123 56 Q126.5 61 130 56 Q133.5 61 137 56" fill="none" stroke="#6E8CA8" stroke-width="2.8" stroke-linecap="round"/>
       </svg>
     </div>
-    <div class="badge-title"><span>☁️</span><span>大耳狗雲朵手帳</span><span>☁️</span></div>
+    <h1 class="anim-title" id="anim-title" aria-label="Kevin and Yuki 專屬" onclick="buildTitle();toast('Kevin ♥ Yuki 💙💗')"></h1>
+    <div class="badge-title"><span>☁️</span><span>專屬・大耳狗雲朵手帳</span><span>☁️</span></div>
     <div class="today-line" id="today-line"></div>
   </div>
 
@@ -1490,6 +1502,14 @@ function updateNotifyBtn() {
   b.textContent = ok ? '已開啟 ✓' : '開啟'; b.classList.toggle('on', ok);
 }
 
+/* ================= 動畫標題 ================= */
+function buildTitle() {
+  const el = $('anim-title'); if (!el) return;
+  let i = 0;
+  el.innerHTML = [['Kevin', 'k'], ['and', 'a'], ['Yuki', 'y']].map(([w, c]) =>
+    `<span class="tw ${c}">` + [...w].map(ch => `<span class="tl" style="--i:${i++}">${ch}</span>`).join('') + `</span>`).join('');
+}
+
 /* ================= 初始化 ================= */
 function renderTab(t) {
   ({ calendar: renderCalendar, trips: renderTrips, expenses: renderExpenses, life: renderNotes, period: renderPeriod, settings: renderSettings })[t]();
@@ -1511,7 +1531,7 @@ document.addEventListener('keydown', e => {
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) changeMonth(dx < 0 ? 1 : -1);
   }, { passive: true });
 })();
-applyTheme(); renderAll();
+buildTitle(); applyTheme(); renderAll();
 setTimeout(() => showReminders(false), 700);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { renderHeader(); showReminders(false); } });
 </script>
