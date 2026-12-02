@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8" />
@@ -42,7 +42,7 @@
       const manifest = {
         name: '大耳狗☁️雲朵生活旅遊記帳手帳',
         short_name: '大耳狗手帳',
-        description: '家人與朋友專屬的雲朵行事曆、旅遊規劃與分帳記帳本',
+        description: '家人專屬的雲朵行事曆、經期記錄、旅遊規劃與分帳記帳本',
         start_url: './index.html',
         display: 'standalone',
         background_color: '#DDF3FF',
@@ -73,17 +73,12 @@
       --shadow: rgba(74, 144, 226, 0.18); --dot: 1; --appw: 520px;
       --hd1: #8ED4FF; --hd2: #BCE6FF; --hd3: #DDF3FF;
     }
-    .theme-friends {
-      --primary: #FF8FAB; --primary2: #FFB3C6; --shadow: rgba(255, 143, 171, 0.22);
-      --hd1: #FFB3C6; --hd2: #FFD6E0; --hd3: #FFEAF0;
-    }
     [data-theme="dark"] {
       --page: #0E1620; --bg: #15202B; --card: #1D2B3A; --text: #DCEBFA; --sub: #8FA5B8;
       --line: #2A3B4D; --field: #223243; --field-line: #33485C; --soft: #243548;
       --yellow: #4A4222; --yellow-line: #A88B2A; --pink: #4A2B36; --shadow: rgba(0, 0, 0, 0.35); --dot: 0.03;
       --hd1: #24507A; --hd2: #1D3B5A; --hd3: #15202B;
     }
-    [data-theme="dark"] .theme-friends { --hd1: #7A3550; --hd2: #4F2638; --hd3: #15202B; }
 
     * { box-sizing: border-box; font-family: 'Zen Maru Gothic', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
@@ -113,10 +108,6 @@
     [data-theme="dark"] .badge-title { background: var(--card); }
     .today-line { margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #2C5E8A; opacity: .9; position: relative; z-index: 1; }
     [data-theme="dark"] .today-line { color: #DCEBFA; }
-    .mode-switch { display: flex; background: rgba(255,255,255,.85); border-radius: 99px; padding: 4px; margin: 10px auto 0; width: 84%; max-width: 360px; border: 2px solid #fff; position: relative; z-index: 1; }
-    [data-theme="dark"] .mode-switch { background: rgba(0,0,0,.25); border-color: rgba(255,255,255,.15); }
-    .mode-btn { flex: 1; border: none; background: transparent; padding: 8px 0; border-radius: 99px; font-size: 14px; color: var(--sub); transition: all .25s; }
-    .mode-btn.on { background: var(--primary); color: #fff; box-shadow: 0 2px 6px var(--shadow); }
 
     .content { padding: 16px; }
     .tab { display: none; animation: fadeUp .3s ease; }
@@ -165,6 +156,10 @@
     .day.muted { opacity: .3; pointer-events: none; }
     .day.today { background: var(--yellow); border-color: var(--yellow-line); }
     .day.trip { background: var(--pink); }
+    .day.period { background: #FFD3DE; }
+    .day.pred { border: 1.5px dashed #FF8FAB; }
+    .day.today.period { border-color: var(--yellow-line); }
+    [data-theme="dark"] .day.period { background: #5A2E3E; }
     .day.sel { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
     .solar { font-size: 14px; font-weight: 900; }
     .solar.off { color: var(--danger); }
@@ -173,6 +168,11 @@
     .dots { display: flex; gap: 3px; margin-top: 3px; min-height: 6px; }
     .dot { width: 6px; height: 6px; border-radius: 50%; }
     .dot.trip { background: var(--accent); } .dot.event { background: var(--primary); } .dot.note { background: #FFB703; } .dot.exp { background: var(--green); }
+    .dot.period { background: #FF6B8B; } .dot.pred { background: transparent; border: 1.5px solid #FF6B8B; } .dot.fert { background: #7CC6FE; }
+    .item.period { border-left-color: #FF6B8B; }
+    .p-big { text-align: center; padding: 14px 8px; border-radius: 20px; background: linear-gradient(135deg, #FFE3EB, #FFF3F7); color: #C2456A; margin-bottom: 12px; }
+    [data-theme="dark"] .p-big { background: linear-gradient(135deg, #4A2B36, #3A2230); color: #FFB3C6; }
+    .p-big b { display: block; font-size: 24px; font-weight: 900; } .p-big span { font-size: 12.5px; }
     .cell-label { display: none; font-size: 10px; max-width: 100%; padding: 0 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
     @media (min-width: 900px) { .app.wide .day { min-height: 76px; } .app.wide .cell-label { display: block; } }
     .legend { display: flex; gap: 12px; font-size: 11px; color: var(--sub); margin-top: 10px; justify-content: center; flex-wrap: wrap; }
@@ -285,10 +285,6 @@
     </div>
     <div class="badge-title"><span>☁️</span><span>大耳狗雲朵手帳</span><span>☁️</span></div>
     <div class="today-line" id="today-line"></div>
-    <div class="mode-switch">
-      <button id="mode-family" class="mode-btn on" onclick="switchGroup('family')">🏠 家人專屬</button>
-      <button id="mode-friends" class="mode-btn" onclick="switchGroup('friends')">🎈 朋友出遊</button>
-    </div>
   </div>
 
   <div class="content">
@@ -309,7 +305,7 @@
               <div class="wk" style="color:var(--danger)">日</div><div class="wk">一</div><div class="wk">二</div><div class="wk">三</div><div class="wk">四</div><div class="wk">五</div><div class="wk" style="color:var(--primary)">六</div>
             </div>
             <div id="cal-days" class="cal-grid"></div>
-            <div class="legend"><span><i style="background:var(--accent)"></i>旅遊</span><span><i style="background:var(--primary)"></i>提醒</span><span><i style="background:#FFB703"></i>生活</span><span><i style="background:var(--green)"></i>記帳</span><button class="mini" onclick="goToday()">回到今天</button></div>
+            <div class="legend"><span><i style="background:var(--accent)"></i>旅遊</span><span><i style="background:var(--primary)"></i>提醒</span><span><i style="background:#FFB703"></i>生活</span><span><i style="background:var(--green)"></i>記帳</span><span><i style="background:#FF6B8B"></i>經期</span><span><i style="background:#7CC6FE"></i>易孕期</span><button class="mini" onclick="goToday()">回到今天</button></div>
           </div>
           <div class="card">
             <div class="card-title"><span>⏰ 接下來 30 天</span><span class="badge" id="upcoming-count"></span></div>
@@ -381,6 +377,34 @@
       </div>
     </div>
 
+    <!-- 經期 -->
+    <div id="tab-period" class="tab">
+      <div class="card">
+        <div class="card-title"><span>🌸 經期記錄</span><button class="mini on" onclick="openPeriodForm()">＋ 記錄經期</button></div>
+        <div id="p-status"></div>
+        <div class="grid2" style="margin-bottom:12px">
+          <button class="mini on" style="padding:9px" onclick="startPeriodToday()">🩸 今天來了</button>
+          <button class="mini" style="padding:9px" onclick="endPeriodToday()">✅ 今天結束</button>
+        </div>
+        <div class="stats" id="p-stats"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>🔮 預測（僅供參考）</span></div>
+        <div id="p-preds"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>📖 歷史紀錄</span><span class="badge pink" id="p-count"></span></div>
+        <div id="p-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>⚙️ 預設週期</span></div>
+        <div class="sub" style="margin:-6px 0 8px">紀錄不足 2 次時使用；有 2 次以上會自動以最近紀錄的平均值預測。</div>
+        <div class="set-row"><span>週期天數</span><input class="inp" id="p-cycle" type="number" inputmode="numeric" min="15" max="60"></div>
+        <div class="set-row"><span>經期天數</span><input class="inp" id="p-len" type="number" inputmode="numeric" min="1" max="15"></div>
+        <button class="btn-primary" style="margin-top:10px" onclick="savePeriodSettings()">儲存</button>
+      </div>
+    </div>
+
     <!-- 設定 -->
     <div id="tab-settings" class="tab">
       <div class="card">
@@ -423,6 +447,7 @@
     <button class="nav-item" id="nav-trips" onclick="switchTab('trips')"><span>✈️</span><span>旅遊</span></button>
     <button class="nav-item" id="nav-expenses" onclick="switchTab('expenses')"><span>💰</span><span>記帳</span></button>
     <button class="nav-item" id="nav-life" onclick="switchTab('life')"><span>📝</span><span>生活</span></button>
+    <button class="nav-item" id="nav-period" onclick="switchTab('period')"><span>🌸</span><span>經期</span></button>
     <button class="nav-item" id="nav-settings" onclick="switchTab('settings')"><span>⚙️</span><span>設定</span></button>
   </nav>
 
@@ -439,7 +464,7 @@
 /* ================= 常數 ================= */
 const KEY = 'cinnamoroll_cloud_planner_v3';
 const OLD_KEYS = ['cinnamoroll_cloud_planner_v2', 'cinnamoroll_cloud_planner_v1'];
-const DEFAULT_MEMBERS = { family: ['爸爸', '媽媽', '我', '家人A'], friends: ['阿Ken', '小美', '阿翔', '我'] };
+const DEFAULT_MEMBERS = { family: ['爸爸', '媽媽', '我', '家人A'], friends: [] };
 const CURRENCIES = { TWD: { n: '台幣', r: 1 }, JPY: { n: '日圓', r: 0.21 }, USD: { n: '美金', r: 32 }, KRW: { n: '韓元', r: 0.024 }, EUR: { n: '歐元', r: 35 }, CNY: { n: '人民幣', r: 4.4 }, HKD: { n: '港幣', r: 4.1 }, THB: { n: '泰銖', r: 0.9 } };
 const CATS = [
   { k: 'food', n: '餐飲', e: '🍜', c: '#FF9F68' }, { k: 'transport', n: '交通', e: '🚆', c: '#5BB5F0' },
@@ -474,16 +499,16 @@ const $ = id => document.getElementById(id);
 function defaultState() {
   const rates = {}; Object.keys(CURRENCIES).forEach(k => rates[k] = CURRENCIES[k].r);
   const two = () => ({ family: [], friends: [] });
-  return { v: 3, group: 'family', dark: false, members: { family: [...DEFAULT_MEMBERS.family], friends: [...DEFAULT_MEMBERS.friends] }, rates, budget: { family: 0, friends: 0 }, trips: two(), events: two(), expenses: two(), notes: two() };
+  return { v: 3, group: 'family', dark: false, members: { family: [...DEFAULT_MEMBERS.family], friends: [...DEFAULT_MEMBERS.friends] }, rates, period: { records: [], cycle: 28, len: 5 }, budget: { family: 0, friends: 0 }, trips: two(), events: two(), expenses: two(), notes: two() };
 }
 function migrate(old) {
   const s = defaultState();
-  if (old.group) s.group = old.group;
-  ['family', 'friends'].forEach(g => {
+  ['family'].forEach(g => {
     s.trips[g] = (old.trips?.[g] || []).map(t => ({ id: String(t.id), icon: '✈️', title: t.title, start: t.date, end: t.date, time: t.time || '', place: t.note || '', note: '', budget: 0, checklist: [], plan: [] }));
     s.expenses[g] = (old.expenses?.[g] || []).map(e => ({ id: String(e.id), title: e.title, amount: e.amount, currency: 'TWD', rate: 1, payer: e.payer, participants: e.splitMode === 'all' ? [...s.members[g]] : [e.payer], cat: 'other', date: fmt(new Date(Number(e.id) || Date.now())), tripId: '', note: '' }));
     s.notes[g] = (old.lifeNotes?.[g] || []).map(n => ({ ...n, id: String(n.id) }));
   });
+  s.group = 'family';
   return s;
 }
 function normalize(o) {
@@ -491,6 +516,11 @@ function normalize(o) {
   const s = { ...d, ...o };
   ['members', 'rates', 'budget'].forEach(k => s[k] = { ...d[k], ...(o[k] || {}) });
   ['trips', 'events', 'expenses', 'notes'].forEach(k => s[k] = { family: [], friends: [], ...(o[k] || {}) });
+  s.group = 'family';
+  // 朋友出遊模式已移除：清掉朋友資料
+  ['trips', 'events', 'expenses', 'notes'].forEach(k => s[k].friends = []);
+  s.members.friends = []; s.budget.friends = 0;
+  s.period = normPeriod(o.period);
   return s;
 }
 function loadState() {
@@ -621,29 +651,23 @@ function exportAllICS() {
     uid: 'tr-' + t.id, title: `${t.icon || '✈️'} ${t.title}`,
     start: t.start, end: t.end, time: '', location: t.place, desc: tripText(t)
   })));
+  periodPredStarts().forEach(ds => vevs.push(buildVEvent({ uid: 'pp-' + ds, title: '🌸 預測經期開始', start: ds, end: ds, time: '', desc: '依紀錄預測，僅供參考' })));
   if (!vevs.length) return toast('目前沒有提醒或旅遊行程可匯出');
-  downloadICS(`大耳狗手帳-${state.group === 'family' ? '家人' : '朋友'}.ics`, vevs);
+  downloadICS(`大耳狗手帳.ics`, vevs);
 }
 
 /* ================= 導覽 ================= */
-function switchGroup(g) {
-  state.group = g; ui.openTrip = null; ui.expTrip = 'all'; ui.noteTag = 'all';
-  saveState(); applyTheme(); renderAll();
-}
 function applyTheme() {
   const app = $('app');
-  app.classList.toggle('theme-friends', state.group === 'friends');
   document.documentElement.dataset.theme = state.dark ? 'dark' : 'light';
-  $('mode-family').className = 'mode-btn' + (state.group === 'family' ? ' on' : '');
-  $('mode-friends').className = 'mode-btn' + (state.group === 'friends' ? ' on' : '');
-  document.querySelectorAll('.gl').forEach(el => el.textContent = state.group === 'family' ? '家人專屬' : '朋友出遊');
+  document.querySelectorAll('.gl').forEach(el => el.textContent = '家人專屬');
   $('btn-dark').textContent = state.dark ? '☀️' : '🌙';
   $('sw-dark').classList.toggle('on', state.dark);
 }
 function toggleDark() { state.dark = !state.dark; saveState(); applyTheme(); }
 function switchTab(t) {
   ui.tab = t;
-  ['calendar', 'trips', 'expenses', 'life', 'settings'].forEach(k => {
+  ['calendar', 'trips', 'expenses', 'life', 'period', 'settings'].forEach(k => {
     $('tab-' + k).classList.toggle('on', k === t);
     $('nav-' + k).classList.toggle('on', k === t);
   });
@@ -655,6 +679,7 @@ function onFab() {
   if (ui.tab === 'trips') openTripForm();
   else if (ui.tab === 'expenses') openExpenseForm();
   else if (ui.tab === 'life') openNoteForm();
+  else if (ui.tab === 'period') openPeriodForm();
   else openQuickAdd(ui.sel);
 }
 function openQuickAdd(ds) {
@@ -664,6 +689,7 @@ function openQuickAdd(ds) {
       <button class="btn-ghost" onclick="closeSheet();openEventForm(null,'${ds}')">📌 提醒／事件</button>
       <button class="btn-ghost" onclick="closeSheet();openNoteForm(null,'${ds}')">📝 生活紀錄</button>
       <button class="btn-ghost" onclick="closeSheet();openExpenseForm(null,'${ds}')">💰 記一筆帳</button>
+      <button class="btn-ghost" onclick="closeSheet();openPeriodForm(null,'${ds}')">🌸 經期紀錄</button>
     </div>`);
 }
 
@@ -857,9 +883,10 @@ function renderCalendar() {
   for (let i = first - 1; i >= 0; i--) html += `<div class="day muted"><span class="solar">${prev - i}</span></div>`;
   for (let d = 1; d <= dim; d++) {
     const ds = `${ui.y}-${pad(ui.m + 1)}-${pad(d)}`, lu = lunarOf(ui.y, ui.m + 1, d), info = dayInfo(ds), wd = (first + d - 1) % 7;
-    const dots = [info.trips.length && 'trip', info.events.length && 'event', info.notes.length && 'note', info.exps.length && 'exp'].filter(Boolean);
+    const pi = periodDay(ds);
+    const dots = [pi.rec && 'period', !pi.rec && pi.pred && 'pred', pi.fert && 'fert', info.trips.length && 'trip', info.events.length && 'event', info.notes.length && 'note', info.exps.length && 'exp'].filter(Boolean);
     const label = (info.trips[0] && (info.trips[0].icon || '✈️') + info.trips[0].title) || (info.events[0] && info.events[0].title) || '';
-    html += `<div class="day ${ds === today ? 'today' : ''} ${info.trips.length ? 'trip' : ''} ${ds === ui.sel ? 'sel' : ''}" onclick="selectDay('${ds}')">
+    html += `<div class="day ${ds === today ? 'today' : ''} ${info.trips.length ? 'trip' : ''} ${pi.rec ? 'period' : pi.pred ? 'pred' : ''} ${ds === ui.sel ? 'sel' : ''}" onclick="selectDay('${ds}')">
       <span class="solar ${lu.off || wd === 0 ? 'off' : ''}">${d}</span>
       <span class="lunar ${lu.fest ? 'fest' : ''}">${esc(lu.sub)}</span>
       <span class="dots">${dots.map(k => `<i class="dot ${k}"></i>`).join('')}</span>
@@ -879,8 +906,9 @@ function renderDayDetail() {
   let h = `<div style="font-size:14px;line-height:1.7"><b>${esc(lu.full || '')}</b>${lu.labels.length ? ` <span class="badge pink">${esc(lu.labels.join('、'))}</span>` : ''}</div>`;
   h += `<div class="row" style="margin:10px 0;flex-wrap:wrap">
     <button class="mini" onclick="openTripForm(null,'${ui.sel}')">✈️ 行程</button><button class="mini" onclick="openEventForm(null,'${ui.sel}')">📌 提醒</button>
-    <button class="mini" onclick="openNoteForm(null,'${ui.sel}')">📝 日記</button><button class="mini" onclick="openExpenseForm(null,'${ui.sel}')">💰 記帳</button></div>`;
-  if (!total) h += `<div class="empty">這天還沒有任何安排喔 ☁️</div>`;
+    <button class="mini" onclick="openNoteForm(null,'${ui.sel}')">📝 日記</button><button class="mini" onclick="openExpenseForm(null,'${ui.sel}')">💰 記帳</button><button class="mini" onclick="openPeriodForm(null,'${ui.sel}')">🌸 經期</button></div>`;
+  const phh = periodDetailHtml(ui.sel); h += phh;
+  if (!total && !phh) h += `<div class="empty">這天還沒有任何安排喔 ☁️</div>`;
   h += info.trips.map(t => {
     const n = diffDays(t.start, ui.sel) + 1, all = diffDays(t.start, t.end) + 1;
     const plans = (t.plan || []).filter(p => Number(p.day) === n).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
@@ -900,11 +928,12 @@ function renderUpcoming() {
     const ds = addDays(today, i);
     arr('trips').forEach(t => { if (t.start === ds) list.push({ ds, i, type: 'trip', t }); });
     arr('events').forEach(e => { if (occursOn(e, ds)) list.push({ ds, i, type: 'event', e }); });
+    if (periodPredStarts().includes(ds)) list.push({ ds, i, type: 'period' });
   }
   $('upcoming-count').textContent = `${list.length} 項`;
   $('upcoming').innerHTML = list.length ? list.map(x => {
     const when = x.i === 0 ? '今天' : x.i === 1 ? '明天' : `${x.i} 天後`;
-    const title = x.type === 'trip' ? `${x.t.icon || '✈️'} ${x.t.title}` : x.e.title;
+    const title = x.type === 'period' ? '🌸 預測經期開始' : x.type === 'trip' ? `${x.t.icon || '✈️'} ${x.t.title}` : x.e.title;
     return `<div class="item ${x.type}" onclick="goDate('${x.ds}')"><div class="grow"><b>${esc(title)}</b><div class="sub">${x.ds.slice(5)} 週${WEEK[parseD(x.ds).getDay()]}${x.type === 'event' && x.e.time ? ' ・ ' + esc(x.e.time) : ''}</div></div><span class="badge ${x.i <= 1 ? 'pink' : 'blue'}">${when}</span></div>`;
   }).join('') : `<div class="empty">未來 30 天很清閒，來規劃一趟旅行吧 ✈️</div>`;
 }
@@ -1134,7 +1163,7 @@ function exportCSV() {
     rows.push([e.date, e.title, catOf(e.cat).n, e.amount, e.currency, e.rate, Math.round(twd(e)), e.payer, (e.participants || []).join('、'), t ? t.title : '', e.note || '']);
   });
   const csv = rows.map(r => r.map(c => `"${String(c == null ? '' : c).replace(/"/g, '""')}"`).join(',')).join('\r\n');
-  download(`記帳-${state.group === 'family' ? '家人' : '朋友'}-${fmt(new Date())}.csv`, '\ufeff' + csv, 'text/csv;charset=utf-8');
+  download(`記帳-${fmt(new Date())}.csv`, '\ufeff' + csv, 'text/csv;charset=utf-8');
   toast('📑 已匯出 CSV');
 }
 function importJSON(ev) {
@@ -1157,8 +1186,124 @@ function clearAll() {
   state = defaultState(); persist(); applyTheme(); toast('已清除');
 }
 
+/* ================= 經期 ================= */
+const FLOWS = ['少量', '普通', '大量'];
+const SYMPTOMS = ['腹痛', '頭痛', '腰痠', '脹氣', '情緒起伏', '疲倦', '長痘', '食慾變化'];
+function normPeriod(p) {
+  p = p || {};
+  const recs = (Array.isArray(p.records) ? p.records : []).filter(r => r && r.start).map(r => ({
+    id: String(r.id || uid()), start: r.start, end: r.end || '', flow: r.flow || '普通',
+    symptoms: Array.isArray(r.symptoms) ? r.symptoms : [], note: r.note || ''
+  }));
+  return { records: recs, cycle: Math.min(60, Math.max(15, Number(p.cycle) || 28)), len: Math.min(15, Math.max(1, Number(p.len) || 5)) };
+}
+function periodCalc() {
+  const P = state.period, recs = [...P.records].sort((a, b) => a.start.localeCompare(b.start));
+  const cyc = [];
+  for (let i = 1; i < recs.length; i++) { const d = diffDays(recs[i - 1].start, recs[i].start); if (d >= 15 && d <= 60) cyc.push(d); }
+  const last = cyc.slice(-6);
+  const cycle = last.length ? Math.round(last.reduce((a, b) => a + b, 0) / last.length) : P.cycle;
+  const lens = recs.filter(r => r.end && r.end >= r.start).map(r => diffDays(r.start, r.end) + 1).slice(-6);
+  const len = lens.length ? Math.round(lens.reduce((a, b) => a + b, 0) / lens.length) : P.len;
+  const preds = [];
+  if (recs.length) {
+    const base = recs[recs.length - 1].start;
+    for (let i = 1; i <= 3; i++) {
+      const start = addDays(base, cycle * i), ovul = addDays(start, -14);
+      preds.push({ start, end: addDays(start, len - 1), ovul, fs: addDays(ovul, -5), fe: addDays(ovul, 1) });
+    }
+  }
+  return { recs, cycle, len, preds, auto: last.length > 0 };
+}
+function periodDay(ds) {
+  const c = periodCalc(), today = fmt(new Date());
+  let rec = null, n = 0, pred = null, fert = false, ovul = false;
+  c.recs.forEach(r => { if (r.start <= ds && ds <= (r.end || addDays(r.start, c.len - 1))) { rec = r; n = diffDays(r.start, ds) + 1; } });
+  c.preds.forEach(p => {
+    if (!rec && p.end >= today && p.start <= ds && ds <= p.end) pred = p;
+    if (!rec && p.fe >= today && ds >= p.fs && ds <= p.fe) { fert = true; if (ds === p.ovul) ovul = true; }
+  });
+  return { rec, n, pred, fert, ovul };
+}
+function periodPredStarts() {
+  const today = fmt(new Date());
+  return periodCalc().preds.map(p => p.start).filter(d => d >= today);
+}
+function periodDetailHtml(ds) {
+  const pd = periodDay(ds); let h = '';
+  if (pd.rec) h += `<div class="item period" onclick="openPeriodForm('${pd.rec.id}')"><div class="grow"><b>🌸 經期第 ${pd.n} 天</b><div class="sub">流量：${esc(pd.rec.flow)}${pd.rec.symptoms.length ? ' ・ ' + esc(pd.rec.symptoms.join('、')) : ''}${pd.rec.note ? ' ・ ' + esc(pd.rec.note) : ''}</div></div><span class="badge pink">經期</span></div>`;
+  else if (pd.pred) h += `<div class="item period" onclick="openPeriodForm(null,'${ds}')"><div class="grow"><b>🌸 預測經期（第 ${diffDays(pd.pred.start, ds) + 1} 天）</b><div class="sub">依過去紀錄推算，點一下可記錄實際狀況</div></div><span class="badge pink">預測</span></div>`;
+  if (pd.ovul) h += `<div class="item event"><div class="grow"><b>🌼 預估排卵日</b><div class="sub">預測僅供參考，不能作為避孕依據</div></div><span class="badge blue">易孕期</span></div>`;
+  else if (pd.fert) h += `<div class="item event"><div class="grow"><b>🌼 預估易孕期</b><div class="sub">預測僅供參考，不能作為避孕依據</div></div><span class="badge blue">易孕期</span></div>`;
+  return h;
+}
+function renderPeriod() {
+  const c = periodCalc(), today = fmt(new Date()), pi = periodDay(today);
+  let st;
+  if (!c.recs.length) st = `<div class="empty">還沒有紀錄，按「今天來了」或「記錄經期」開始 🌸</div>`;
+  else if (pi.rec) st = `<div class="p-big"><b>經期第 ${pi.n} 天</b><span>${esc(pi.rec.start.slice(5))} 開始・流量 ${esc(pi.rec.flow)}</span></div>`;
+  else {
+    const nx = c.preds[0], d = diffDays(today, nx.start);
+    st = d >= 0
+      ? `<div class="p-big"><b>${d === 0 ? '預測今天開始' : '還有 ' + d + ' 天'}</b><span>預測下次經期 ${nx.start.slice(5)}（週${WEEK[parseD(nx.start).getDay()]}）</span></div>`
+      : `<div class="p-big"><b>已延後 ${-d} 天</b><span>原預測 ${nx.start.slice(5)}，來了記得按「今天來了」</span></div>`;
+  }
+  $('p-status').innerHTML = st;
+  $('p-stats').innerHTML = `<div class="stat"><b>${c.cycle}</b><span>${c.auto ? '平均週期(天)' : '預設週期(天)'}</span></div><div class="stat"><b>${c.len}</b><span>經期天數</span></div><div class="stat"><b>${c.recs.length}</b><span>紀錄次數</span></div>`;
+  $('p-preds').innerHTML = c.preds.length ? c.preds.map((p, i) => `<div class="item period" style="cursor:default"><div class="grow"><b>第 ${i + 1} 次：${p.start.slice(5)} ~ ${p.end.slice(5)}</b><div class="sub">🌼 易孕期 ${p.fs.slice(5)} ~ ${p.fe.slice(5)} ・ 排卵日約 ${p.ovul.slice(5)}</div></div><span class="badge pink">${diffDays(today, p.start) >= 0 ? diffDays(today, p.start) + ' 天後' : '已過'}</span></div>`).join('') + `<div class="sub">預測以最近紀錄的平均週期計算，排卵日約為下次經期前 14 天；僅供參考，不能作為避孕或診斷依據。</div>` : `<div class="empty">有紀錄後就會自動預測下次經期 🔮</div>`;
+  $('p-count').textContent = `${c.recs.length} 次`;
+  const rs = [...c.recs].reverse();
+  $('p-list').innerHTML = rs.length ? rs.map((r, i) => {
+    const prev = rs[i + 1], gap = prev ? diffDays(prev.start, r.start) : 0;
+    const days = r.end ? diffDays(r.start, r.end) + 1 : 0;
+    return `<div class="item period" onclick="openPeriodForm('${r.id}')"><div class="grow"><b>${esc(r.start)}${r.end ? ' ~ ' + esc(r.end.slice(5)) : '（進行中）'}</b><div class="sub">${days ? days + ' 天 ・ ' : ''}${prev ? '距上次 ' + gap + ' 天 ・ ' : ''}${esc(r.flow)}${r.symptoms.length ? ' ・ ' + esc(r.symptoms.join('、')) : ''}${r.note ? ' ・ ' + esc(r.note) : ''}</div></div></div>`;
+  }).join('') : `<div class="empty">還沒有歷史紀錄</div>`;
+  $('p-cycle').value = state.period.cycle; $('p-len').value = state.period.len;
+}
+function openPeriodForm(id, date) {
+  const r = id ? state.period.records.find(x => x.id === id) : null;
+  openForm({
+    title: r ? '編輯經期紀錄' : '記錄經期',
+    fields: [
+      { key: 'start', label: '開始日', type: 'date', half: true, req: true },
+      { key: 'end', label: '結束日（未結束可留空）', type: 'date', half: true },
+      { key: 'flow', label: '流量', type: 'chips', options: FLOWS.map(f => ({ v: f, l: f })) },
+      { key: 'symptoms', label: '不舒服症狀（可複選）', type: 'members', options: SYMPTOMS },
+      { key: 'note', label: '備註', type: 'textarea', ph: '例：這次比較痛、有吃止痛藥…' }
+    ],
+    values: r ? { ...r } : { start: date || ui.sel, end: '', flow: '普通', symptoms: [] },
+    save: v => {
+      if (v.end && v.end < v.start) return '結束日不能早於開始日';
+      if (v.end && diffDays(v.start, v.end) > 14) return '經期天數看起來太長，請確認日期';
+      if (state.period.records.some(x => x.start === v.start && (!r || x.id !== r.id))) return '這個開始日已經有紀錄了';
+      if (r) Object.assign(r, v); else state.period.records.push({ id: uid(), ...v });
+      persist();
+    },
+    del: r ? () => { state.period.records = state.period.records.filter(x => x.id !== id); persist(); } : null
+  });
+}
+function startPeriodToday() {
+  const t = fmt(new Date());
+  if (periodDay(t).rec) return toast('今天已經在經期中囉');
+  if (state.period.records.some(r => r.start === t)) return toast('今天已經有紀錄了');
+  state.period.records.push({ id: uid(), start: t, end: '', flow: '普通', symptoms: [], note: '' });
+  persist(); toast('🌸 已記錄今天開始，好好照顧自己');
+}
+function endPeriodToday() {
+  const t = fmt(new Date());
+  const open = periodCalc().recs.filter(r => !r.end && r.start <= t && diffDays(r.start, t) <= 14).pop();
+  if (!open) return toast('沒有進行中的經期紀錄');
+  open.end = t; persist(); toast('✅ 已記錄今天結束');
+}
+function savePeriodSettings() {
+  const c = parseInt($('p-cycle').value, 10), l = parseInt($('p-len').value, 10);
+  if (!(c >= 15 && c <= 60)) return toast('週期天數請填 15～60');
+  if (!(l >= 1 && l <= 15)) return toast('經期天數請填 1～15');
+  state.period.cycle = c; state.period.len = l; persist(); toast('☁️ 已儲存');
+}
+
 /* ================= 初始化 ================= */
-function renderAll() { renderHeader(); renderCalendar(); renderTrips(); renderExpenses(); renderNotes(); renderSettings(); }
+function renderAll() { renderHeader(); renderCalendar(); renderTrips(); renderExpenses(); renderNotes(); renderPeriod(); renderSettings(); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 applyTheme(); renderAll();
 (function remind() {
@@ -1166,6 +1311,7 @@ applyTheme(); renderAll();
   const msgs = [];
   a.events.forEach(e => msgs.push('今天：' + e.title)); b.events.forEach(e => msgs.push('明天：' + e.title));
   arr('trips').forEach(t => { if (t.start === today) msgs.push('今天出發：' + t.title); else if (t.start === tm) msgs.push('明天出發：' + t.title); });
+  periodPredStarts().forEach(ds => { if (ds === today) msgs.push('今天預測經期開始 🌸'); else if (ds === tm) msgs.push('明天預測經期開始 🌸'); });
   if (msgs.length) setTimeout(() => toast('⏰ ' + msgs.slice(0, 2).join('、') + (msgs.length > 2 ? '…' : '')), 600);
 })();
 </script>
