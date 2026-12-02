@@ -261,13 +261,104 @@
     .switch.on { background: var(--primary); } .switch.on::after { transform: translateX(22px); }
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   </style>
+<style id="polish">
+/* ===== 美化覆蓋層 ===== */
+:root { --ring: rgba(74,144,226,.38); }
+body { background-attachment: fixed; }
+.app { padding-bottom: 132px; }
+::-webkit-scrollbar { width: 6px; height: 6px; } ::-webkit-scrollbar-thumb { background: var(--field-line); border-radius: 9px; }
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+button, .item, .day, .trip-top, .plan { -webkit-user-select: none; user-select: none; }
+
+/* header */
+.header { padding: 16px 16px 26px; background:
+  radial-gradient(circle at 18% 0%, rgba(255,255,255,.65), transparent 52%),
+  radial-gradient(circle at 92% 30%, rgba(255,255,255,.35), transparent 40%),
+  linear-gradient(180deg, var(--hd1) 0%, var(--hd2) 65%, var(--hd3) 100%); }
+.star { position: absolute; color: #fff; pointer-events: none; animation: twinkle 3.2s ease-in-out infinite; text-shadow: 0 0 8px rgba(255,255,255,.9); }
+.star.s1 { top: 16px; left: 24%; font-size: 14px; } .star.s2 { top: 56px; right: 20%; font-size: 18px; animation-delay: 1s; } .star.s3 { top: 98px; left: 14%; font-size: 12px; animation-delay: 2s; }
+@keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.8) rotate(0); } 50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
+.badge-title { background: linear-gradient(135deg, #fff, #EEF8FF); letter-spacing: .5px; box-shadow: 0 5px 14px var(--shadow), inset 0 -2px 0 rgba(74,144,226,.14); }
+[data-theme="dark"] .badge-title { background: linear-gradient(135deg, var(--card), var(--soft)); }
+.today-line { display: inline-block; margin-top: 10px; padding: 4px 14px; border-radius: 99px; background: rgba(255,255,255,.62); backdrop-filter: blur(6px); box-shadow: 0 2px 6px var(--shadow); }
+[data-theme="dark"] .today-line { background: rgba(0,0,0,.28); }
+.icon-btn { box-shadow: 0 2px 8px var(--shadow); }
+.header { text-align: center; }
+
+/* cards & items */
+.card { border-radius: 26px; border: 1.5px solid var(--line); box-shadow: 0 10px 26px -10px var(--shadow); }
+.card-title { font-size: 16.5px; letter-spacing: .3px; }
+.tab.on > .card, .tab.on .cal-layout > div > .card { animation: rise .5s cubic-bezier(.2,.8,.3,1) both; }
+.tab.on > .card:nth-child(2), .tab.on .cal-layout > div > .card:nth-child(2) { animation-delay: .06s; }
+.tab.on > .card:nth-child(3) { animation-delay: .12s; } .tab.on > .card:nth-child(4) { animation-delay: .18s; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.item { border-radius: 16px; box-shadow: 0 1px 0 var(--line), 0 4px 10px -6px var(--shadow); transition: transform .12s, box-shadow .15s; }
+@media (hover: hover) { .item:hover { transform: translateY(-1px); box-shadow: 0 6px 14px -6px var(--shadow); } .card:hover { box-shadow: 0 14px 30px -10px var(--shadow); } }
+.stat { background: linear-gradient(180deg, var(--field), var(--soft)); border: 1.5px solid var(--line); }
+.stat b { font-size: 18px; }
+.empty { padding: 20px 0; line-height: 1.7; }
+.trip-card { border-radius: 24px; box-shadow: 0 4px 12px -8px var(--shadow); }
+.trip-ico { box-shadow: 0 4px 10px var(--shadow); }
+.split-box { border-radius: 20px; }
+
+/* buttons */
+.btn-primary { border-radius: 20px; padding: 14px; box-shadow: 0 6px 14px -4px var(--shadow); }
+@media (hover: hover) { .btn-primary:hover { filter: brightness(1.05); } .mini:hover { border-color: var(--primary); } }
+.mini { font-weight: 700; }
+.mini.on { box-shadow: 0 3px 8px -3px var(--shadow); }
+.nav-btn { box-shadow: 0 2px 6px -2px var(--shadow); }
+
+/* calendar */
+.cal-grid { gap: 5px; }
+.day { border-radius: 16px; min-height: 60px; background: var(--field); }
+.day.sel { background: var(--soft); }
+.day.today .solar { background: var(--primary); color: #fff; border-radius: 50%; width: 26px; height: 26px; display: grid; place-items: center; font-size: 13px; box-shadow: 0 2px 6px var(--shadow); }
+.day.today .solar.off { color: #fff; }
+.day.today { background: var(--yellow); }
+.day.today.period { background: #FFD3DE; }
+[data-theme="dark"] .day.today.period { background: #5A2E3E; }
+.cell-label { text-align: left; }
+.pill { display: block; font-style: normal; border-radius: 6px; padding: 0 5px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; line-height: 1.5; text-align: left; }
+.pill.trip { background: var(--pink); color: #C2456A; } .pill.event { background: var(--soft); color: var(--primary); } .pill.more { background: transparent; color: var(--sub); }
+[data-theme="dark"] .pill.trip { color: #FFB3C6; }
+@media (min-width: 900px) { .app.wide .day { min-height: 88px; } }
+
+/* bottom nav (floating) */
+.bottom-nav { bottom: max(8px, env(safe-area-inset-bottom)); width: calc(100% - 20px); max-width: calc(var(--appw) - 20px); border-radius: 28px; padding: 7px 4px; border: 1.5px solid var(--line);
+  background: color-mix(in srgb, var(--card) 86%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 10px 30px -8px var(--shadow); }
+.nav-item { font-size: 11px; padding: 5px 6px; border-radius: 18px; min-width: 48px; transition: background .2s, color .2s; font-weight: 700; }
+.nav-item.on { background: var(--soft); }
+.nav-item span:first-child { font-size: 19px; }
+.fab { bottom: 104px; border-width: 3px; animation: fabpulse 3.5s ease-out infinite; }
+@keyframes fabpulse { 0% { box-shadow: 0 6px 16px var(--shadow), 0 0 0 0 var(--ring); } 70%,100% { box-shadow: 0 6px 16px var(--shadow), 0 0 0 16px rgba(74,144,226,0); } }
+
+/* sheet & toast */
+.sheet { border-top-left-radius: 32px; border-top-right-radius: 32px; }
+.mask { backdrop-filter: blur(4px); }
+.toast { backdrop-filter: blur(8px); bottom: 112px; box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+.chip { transition: all .12s; } .chip:active { transform: scale(.94); }
+
+.icon-btn { position: relative; }
+.bell-n { position: absolute; top: -4px; right: -4px; min-width: 17px; height: 17px; border-radius: 99px; background: var(--danger); color: #fff; font-size: 10px; font-weight: 900; display: none; place-items: center; padding: 0 4px; border: 2px solid #fff; }
+.pmark { position: absolute; top: 2px; right: 3px; font-size: 10px; line-height: 1; }
+.day.pred .pmark { opacity: .55; }
+.pill.period { background: #FFD3DE; color: #C2456A; }
+[data-theme="dark"] .pill.period { background: #5A2E3E; color: #FFB3C6; }
+.cell-label { display: block; width: 100%; margin-top: 2px; padding: 0 1px; }
+@media (max-width: 899px) {
+  .pill { font-size: 9px; padding: 0 3px; border-radius: 5px; margin-top: 1px; }
+  .pill.period { display: none; }
+  .day { padding-bottom: 5px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+</style>
 </head>
 <body>
 <div class="app wide" id="app">
   <div class="header">
-    <div class="cloud c1"></div><div class="cloud c2"></div>
-    <div class="hd-btns left"><button class="icon-btn" onclick="openSearch()" title="搜尋">🔍</button></div>
-    <div class="hd-btns"><button class="icon-btn" id="btn-dark" onclick="toggleDark()" title="深色模式">🌙</button></div>
+    <div class="cloud c1"></div><div class="cloud c2"></div><i class="star s1">✦</i><i class="star s2">✧</i><i class="star s3">✦</i>
+    <div class="hd-btns left"><button class="icon-btn" onclick="openSearch()" title="搜尋" aria-label="搜尋">🔍</button><button class="icon-btn" onclick="showReminders(true)" title="提醒" aria-label="提醒">🔔<span id="bell-n" class="bell-n"></span></button></div>
+    <div class="hd-btns"><button class="icon-btn" id="btn-dark" onclick="toggleDark()" title="深色模式" aria-label="深色模式">🌙</button></div>
     <div class="mascot-wrap">
       <svg width="220" height="86" viewBox="0 0 260 100" xmlns="http://www.w3.org/2000/svg">
         <path d="M24 44 C16 44 12 37 17 31 C16 23 26 18 34 23 C40 17 52 20 53 29 C60 31 60 44 50 44 Z" fill="#FFFFFF" opacity="0.88"/>
@@ -292,6 +383,11 @@
     <div id="tab-calendar" class="tab on">
       <div class="cal-layout">
         <div>
+          <div class="card" id="remind-card">
+            <div class="card-title"><span>⏰ 提醒事項</span><span class="row"><span class="badge" id="upcoming-count"></span><button class="mini on" onclick="openEventForm(null, ui.sel)">＋ 新增</button></span></div>
+            <div class="sub" style="margin:-6px 0 8px">點下方日曆的任一天就能新增提醒，提醒會在前一天跳出來</div>
+            <div id="upcoming" class="scroll" style="max-height:220px"></div>
+          </div>
           <div class="card">
             <div class="cal-head">
               <button class="nav-btn" onclick="changeMonth(-1)">◀</button>
@@ -306,10 +402,6 @@
             </div>
             <div id="cal-days" class="cal-grid"></div>
             <div class="legend"><span><i style="background:var(--accent)"></i>旅遊</span><span><i style="background:var(--primary)"></i>提醒</span><span><i style="background:#FFB703"></i>生活</span><span><i style="background:var(--green)"></i>記帳</span><span><i style="background:#FF6B8B"></i>經期</span><span><i style="background:#7CC6FE"></i>易孕期</span><button class="mini" onclick="goToday()">回到今天</button></div>
-          </div>
-          <div class="card">
-            <div class="card-title"><span>⏰ 接下來 30 天</span><span class="badge" id="upcoming-count"></span></div>
-            <div id="upcoming" class="scroll"></div>
           </div>
         </div>
         <div>
@@ -410,6 +502,8 @@
       <div class="card">
         <div class="card-title">🎨 外觀與安裝</div>
         <div class="set-row"><span>🌙 深色模式</span><button class="switch" id="sw-dark" onclick="toggleDark()"></button></div>
+        <div class="set-row"><span>🔔 開啟手帳時顯示系統通知</span><button class="mini" id="btn-notify" onclick="enableNotify()">開啟</button></div>
+        <div class="sub" style="margin-top:8px">網頁關閉時無法主動通知；想要手機在前一天自動響鈴，請在提醒內按「📅 加入手機日曆」。</div>
         <div class="sub" style="margin-top:8px">📱 <b>手機常駐提示</b>：用 Android Chrome 開啟網址後，點右上角「⋮」→「加到主畫面 / 安裝應用程式」，即可在桌面建立大耳狗圖示並支援離線記帳！</div>
       </div>
       <div class="card">
@@ -539,6 +633,7 @@ const now = new Date();
 const ui = { tab: 'calendar', y: now.getFullYear(), m: now.getMonth(), sel: fmt(now), openTrip: null, tripFilter: 'upcoming', expMonth: fmt(now).slice(0, 7), expCat: 'all', expTrip: 'all', expQ: '', noteQ: '', noteTag: 'all', noteMood: 'all' };
 
 function saveState() {
+  _pcache = null;
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
   catch (e) { toast('⚠️ 儲存失敗，瀏覽器空間可能已滿，請匯出備份'); }
 }
@@ -547,7 +642,13 @@ const members = () => state.members[state.group];
 function persist() { saveState(); renderAll(); }
 
 /* ================= 農曆／節日 ================= */
+const _lc = new Map();
 function lunarOf(y, m, d) {
+  const k = y * 10000 + m * 100 + d; let r = _lc.get(k);
+  if (!r) { r = lunarOfRaw(y, m, d); _lc.set(k, r); }
+  return r;
+}
+function lunarOfRaw(y, m, d) {
   const hol = SOLAR_HOL[pad(m) + '-' + pad(d)] || '';
   const off = OFF_DAYS.has(pad(m) + '-' + pad(d));
   if (typeof Solar === 'undefined') return { sub: hol, fest: !!hol, off, full: '', labels: hol ? [hol] : [] };
@@ -614,9 +715,11 @@ function buildVEvent(item) {
     const freqMap = { weekly: 'WEEKLY', monthly: 'MONTHLY', yearly: 'YEARLY' };
     if (freqMap[item.repeat]) lines.push(`RRULE:FREQ=${freqMap[item.repeat]}`);
   }
-  // 加入預設系統鬧鈴（前 1 天與當天提前 1 小時）
+  const leadN = item.lead == null || item.lead === '' ? 1 : Number(item.lead);
+  const dayTrig = leadN > 0 ? `TRIGGER:-P${leadN}D` : (item.time ? 'TRIGGER:-PT30M' : 'TRIGGER:PT8H');
+  // 加入系統鬧鈴（依提前天數，另加當天提前 1 小時）
   lines.push(
-    'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsEsc(item.title)}`, 'TRIGGER:-P1D', 'END:VALARM',
+    'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsEsc(item.title)}`, dayTrig, 'END:VALARM',
     'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsEsc(item.title)}`, 'TRIGGER:-PT1H', 'END:VALARM',
     'END:VEVENT'
   );
@@ -631,7 +734,7 @@ function exportEventICS(id) {
   const e = arr('events').find(x => x.id === id); if (!e) return;
   downloadICS(`${e.title}.ics`, [buildVEvent({
     uid: 'ev-' + e.id, title: `${evCatLabel(e.cat).split(' ')[0]} ${e.title}`,
-    start: e.date, end: e.date, time: e.time, repeat: e.repeat, desc: e.note
+    start: e.date, end: e.date, time: e.time, repeat: e.repeat, lead: e.lead, desc: e.note
   })]);
 }
 function exportTripICS(id) {
@@ -645,7 +748,7 @@ function exportAllICS() {
   const vevs = [];
   arr('events').forEach(e => vevs.push(buildVEvent({
     uid: 'ev-' + e.id, title: `${evCatLabel(e.cat).split(' ')[0]} ${e.title}`,
-    start: e.date, end: e.date, time: e.time, repeat: e.repeat, desc: e.note
+    start: e.date, end: e.date, time: e.time, repeat: e.repeat, lead: e.lead, desc: e.note
   })));
   arr('trips').forEach(t => vevs.push(buildVEvent({
     uid: 'tr-' + t.id, title: `${t.icon || '✈️'} ${t.title}`,
@@ -662,6 +765,7 @@ function applyTheme() {
   document.documentElement.dataset.theme = state.dark ? 'dark' : 'light';
   document.querySelectorAll('.gl').forEach(el => el.textContent = '家人專屬');
   $('btn-dark').textContent = state.dark ? '☀️' : '🌙';
+  const tcm = document.querySelector('meta[name=theme-color]'); if (tcm) tcm.content = state.dark ? '#15202B' : '#8ED4FF';
   $('sw-dark').classList.toggle('on', state.dark);
 }
 function toggleDark() { state.dark = !state.dark; saveState(); applyTheme(); }
@@ -673,6 +777,7 @@ function switchTab(t) {
   });
   $('app').classList.toggle('wide', t === 'calendar');
   $('fab').classList.toggle('hide', t === 'settings');
+  renderTab(t);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function onFab() {
@@ -784,13 +889,15 @@ function openEventForm(id, date) {
       { key: 'date', label: '日期', type: 'date', half: true, req: true },
       { key: 'time', label: '時間', type: 'time', half: true },
       { key: 'repeat', label: '重複', type: 'select', options: REPEATS },
+      { key: 'lead', label: '提前提醒', type: 'select', options: [{ v: '1', l: '前一天（含當天）' }, { v: '0', l: '僅當天' }, { v: '2', l: '前 2 天' }, { v: '3', l: '前 3 天' }, { v: '7', l: '前 7 天' }] },
       { key: 'note', label: '備註', type: 'textarea' }
     ],
-    values: e ? { ...e } : { cat: 'remind', date: date || ui.sel, repeat: 'none' },
-    extraHtml: e ? `<button type="button" class="btn-ghost" style="margin-top:12px" onclick="exportEventICS('${e.id}')">📅 加入手機日曆（含重複與提前鬧鈴）</button>` : '',
+    values: e ? { ...e } : { cat: 'remind', date: date || ui.sel, repeat: 'none', lead: '1' },
+    extraHtml: e ? `<button type="button" class="btn-ghost" style="margin-top:12px" onclick="exportEventICS('${e.id}')">📅 加入手機日曆（含重複與提前鬧鈴）</button>` : dayExistingHtml(date || ui.sel),
     save: v => { if (e) Object.assign(e, v); else arr('events').unshift({ id: uid(), ...v }); persist(); },
     del: e ? () => { state.events[state.group] = arr('events').filter(x => x.id !== id); persist(); } : null
   });
+  if (!e) setTimeout(() => { const t = $('f_title'); t && t.focus(); }, 340);
 }
 function openNoteForm(id, date) {
   const n = id ? arr('notes').find(x => x.id === id) : null;
@@ -863,12 +970,20 @@ function changeMonth(d) {
   ui.m += d;
   if (ui.m < 0) { ui.m = 11; ui.y--; } else if (ui.m > 11) { ui.m = 0; ui.y++; }
   renderCalendar();
+  const g = $('cal-days'); if (g && g.animate) g.animate([{ opacity: .25, transform: `translateX(${d * 18}px)` }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'ease-out' });
 }
 function goToday() { const n = new Date(); ui.y = n.getFullYear(); ui.m = n.getMonth(); ui.sel = fmt(n); renderCalendar(); }
 function selectDay(ds) { ui.sel = ds; const [y, m] = ds.split('-').map(Number); ui.y = y; ui.m = m - 1; renderCalendar(); }
+function dayTap(ds) { selectDay(ds); openEventForm(null, ds); }
+function dayExistingHtml(ds) {
+  const evs = dayInfo(ds).events;
+  if (!evs.length) return '';
+  return `<div class="sub-title"><span>這天已有的提醒（點一下編輯）</span></div>` + evs.map(e => `<div class="item event" onclick="openEventForm('${e.id}')"><div class="grow"><b>${esc(e.title)}</b><div class="sub">${e.time ? '⏰ ' + esc(e.time) + ' ・ ' : ''}${esc(evCatLabel(e.cat))}</div></div></div>`).join('');
+}
 function goDate(ds) { closeSheet(); switchTab('calendar'); selectDay(ds); }
 
 function renderHeader() {
+  updateBell();
   const n = new Date(), l = lunarOf(n.getFullYear(), n.getMonth() + 1, n.getDate());
   const di = dayInfo(fmt(n)), cnt = di.trips.length + di.events.length;
   $('today-line').textContent = `${n.getMonth() + 1}月${n.getDate()}日 週${WEEK[n.getDay()]}${l.full ? '・' + l.full.replace(/^農曆 \S+年 /, '農曆') : ''}${cnt ? `・今天有 ${cnt} 個安排` : ''}`;
@@ -885,12 +1000,15 @@ function renderCalendar() {
     const ds = `${ui.y}-${pad(ui.m + 1)}-${pad(d)}`, lu = lunarOf(ui.y, ui.m + 1, d), info = dayInfo(ds), wd = (first + d - 1) % 7;
     const pi = periodDay(ds);
     const dots = [pi.rec && 'period', !pi.rec && pi.pred && 'pred', pi.fert && 'fert', info.trips.length && 'trip', info.events.length && 'event', info.notes.length && 'note', info.exps.length && 'exp'].filter(Boolean);
-    const label = (info.trips[0] && (info.trips[0].icon || '✈️') + info.trips[0].title) || (info.events[0] && info.events[0].title) || '';
-    html += `<div class="day ${ds === today ? 'today' : ''} ${info.trips.length ? 'trip' : ''} ${pi.rec ? 'period' : pi.pred ? 'pred' : ''} ${ds === ui.sel ? 'sel' : ''}" onclick="selectDay('${ds}')">
+    const pmk = pi.rec ? `🌸經期第${pi.n}天` : pi.pred ? '🌸預測經期' : pi.ovul ? '🌼排卵日' : '';
+    const pills = [...(pmk ? [{ c: 'period', t: pmk }] : []), ...info.trips.map(t => ({ c: 'trip', t: (t.icon || '✈️') + t.title })), ...info.events.map(e => ({ c: 'event', t: e.title }))];
+    const label = pills.slice(0, 2).map(x => `<em class="pill ${x.c}">${esc(x.t)}</em>`).join('') + (pills.length > 2 ? `<em class="pill more">+${pills.length - 2}</em>` : '');
+    html += `<div class="day ${ds === today ? 'today' : ''} ${info.trips.length ? 'trip' : ''} ${pi.rec ? 'period' : pi.pred ? 'pred' : ''} ${ds === ui.sel ? 'sel' : ''}" onclick="dayTap('${ds}')">
+      <span class="pmark">${pi.rec || pi.pred ? '🌸' : pi.ovul ? '🌼' : ''}</span>
       <span class="solar ${lu.off || wd === 0 ? 'off' : ''}">${d}</span>
       <span class="lunar ${lu.fest ? 'fest' : ''}">${esc(lu.sub)}</span>
       <span class="dots">${dots.map(k => `<i class="dot ${k}"></i>`).join('')}</span>
-      <span class="cell-label">${esc(label)}</span></div>`;
+      <span class="cell-label">${label}</span></div>`;
   }
   const rem = (first + dim) % 7;
   if (rem) for (let i = 1; i <= 7 - rem; i++) html += `<div class="day muted"><span class="solar">${i}</span></div>`;
@@ -935,7 +1053,7 @@ function renderUpcoming() {
     const when = x.i === 0 ? '今天' : x.i === 1 ? '明天' : `${x.i} 天後`;
     const title = x.type === 'period' ? '🌸 預測經期開始' : x.type === 'trip' ? `${x.t.icon || '✈️'} ${x.t.title}` : x.e.title;
     return `<div class="item ${x.type}" onclick="goDate('${x.ds}')"><div class="grow"><b>${esc(title)}</b><div class="sub">${x.ds.slice(5)} 週${WEEK[parseD(x.ds).getDay()]}${x.type === 'event' && x.e.time ? ' ・ ' + esc(x.e.time) : ''}</div></div><span class="badge ${x.i <= 1 ? 'pink' : 'blue'}">${when}</span></div>`;
-  }).join('') : `<div class="empty">未來 30 天很清閒，來規劃一趟旅行吧 ✈️</div>`;
+  }).join('') : `<div class="empty">未來 30 天沒有提醒，點日曆上的日期新增吧 ☁️</div>`;
 }
 
 /* ================= 旅遊 ================= */
@@ -1130,6 +1248,7 @@ function runSearch(q) {
 
 /* ================= 設定／資料 ================= */
 function renderSettings() {
+  updateNotifyBtn();
   $('set-members').value = members().join(',');
   $('rate-list').innerHTML = Object.keys(CURRENCIES).filter(k => k !== 'TWD').map(k => `<div class="set-row"><span>${k} ${CURRENCIES[k].n}</span><input class="inp" id="rate-${k}" type="number" step="any" inputmode="decimal" value="${state.rates[k]}"></div>`).join('');
   $('set-budget').value = state.budget[state.group] || '';
@@ -1197,7 +1316,9 @@ function normPeriod(p) {
   }));
   return { records: recs, cycle: Math.min(60, Math.max(15, Number(p.cycle) || 28)), len: Math.min(15, Math.max(1, Number(p.len) || 5)) };
 }
+let _pcache = null;
 function periodCalc() {
+  if (_pcache) return _pcache;
   const P = state.period, recs = [...P.records].sort((a, b) => a.start.localeCompare(b.start));
   const cyc = [];
   for (let i = 1; i < recs.length; i++) { const d = diffDays(recs[i - 1].start, recs[i].start); if (d >= 15 && d <= 60) cyc.push(d); }
@@ -1213,7 +1334,7 @@ function periodCalc() {
       preds.push({ start, end: addDays(start, len - 1), ovul, fs: addDays(ovul, -5), fe: addDays(ovul, 1) });
     }
   }
-  return { recs, cycle, len, preds, auto: last.length > 0 };
+  return (_pcache = { recs, cycle, len, preds, auto: last.length > 0 });
 }
 function periodDay(ds) {
   const c = periodCalc(), today = fmt(new Date());
@@ -1302,18 +1423,97 @@ function savePeriodSettings() {
   state.period.cycle = c; state.period.len = l; persist(); toast('☁️ 已儲存');
 }
 
+/* ================= 提醒彈窗 ================= */
+function collectReminders() {
+  const today = fmt(new Date()), out = [], pstarts = periodPredStarts();
+  for (let i = 0; i <= 7; i++) {
+    const ds = addDays(today, i);
+    arr('events').forEach(e => {
+      const lead = e.lead == null || e.lead === '' ? 1 : Number(e.lead);
+      if (i <= lead && occursOn(e, ds)) out.push({ i, ds, type: 'event', id: e.id, title: e.title, time: e.time || '', sub: `${e.time ? '⏰ ' + e.time + ' ・ ' : ''}${evCatLabel(e.cat)}` });
+    });
+    if (i <= 1) {
+      arr('trips').forEach(t => { if (t.start === ds) out.push({ i, ds, type: 'trip', id: t.id, title: `${t.icon || '✈️'} ${t.title}（出發）`, time: t.time || '', sub: t.place ? '📍' + t.place : '' }); });
+      if (pstarts.includes(ds)) out.push({ i, ds, type: 'period', id: 'p', title: '🌸 預測經期開始', time: '', sub: '依紀錄預測，僅供參考' });
+    }
+  }
+  return out.sort((a, b) => a.i - b.i || a.time.localeCompare(b.time));
+}
+function updateBell() {
+  const el = $('bell-n'); if (!el) return;
+  const n = collectReminders().filter(x => x.i <= 1).length;
+  el.textContent = n; el.style.display = n ? 'grid' : 'none';
+}
+function sysNotify(title, body) {
+  try {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    const fallback = () => { try { new Notification(title, { body }); } catch (e) { } };
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+      navigator.serviceWorker.getRegistration().then(r => { if (r && r.showNotification) r.showNotification(title, { body, tag: 'cinna-remind' }); else fallback(); }).catch(fallback);
+    } else fallback();
+  } catch (e) { }
+}
+function showReminders(force) {
+  const list = collectReminders();
+  if (!list.length) { if (force) toast('目前沒有需要提醒的事項 ☁️'); return; }
+  if (!force) {
+    if ($('sheet').classList.contains('on')) return;
+    const sig = fmt(new Date()) + '|' + list.map(x => x.type + x.id + x.ds).join(',');
+    let seen = ''; try { seen = localStorage.getItem('cinnamoroll_remind_seen') || ''; } catch (e) { }
+    if (seen === sig) return;
+    try { localStorage.setItem('cinnamoroll_remind_seen', sig); } catch (e) { }
+    const urgent = list.filter(x => x.i <= 1);
+    if (urgent.length) sysNotify('☁️ 大耳狗提醒', urgent.slice(0, 4).map(x => (x.i === 0 ? '今天：' : '明天：') + x.title).join('\n'));
+  }
+  const label = i => i === 0 ? '今天' : i === 1 ? '明天' : i + ' 天後';
+  let html = '', cur = -1;
+  list.forEach(x => {
+    if (x.i !== cur) { cur = x.i; html += `<div class="day-head"><span>${label(x.i)} ・ ${x.ds.slice(5)}（週${WEEK[parseD(x.ds).getDay()]}）</span></div>`; }
+    html += `<div class="item ${x.type}" onclick="goDate('${x.ds}')"><div class="grow"><b>${esc(x.title)}</b>${x.sub ? `<div class="sub">${esc(x.sub)}</div>` : ''}</div><span class="badge ${x.i <= 1 ? 'pink' : 'blue'}">${label(x.i)}</span></div>`;
+  });
+  html += `<div class="sheet-actions"><button class="btn-primary" onclick="closeSheet()">知道了 ☁️</button></div>`;
+  const hasTomorrow = list.some(x => x.i === 1), hasToday = list.some(x => x.i === 0);
+  showSheet(hasTomorrow ? '⏰ 明天有提醒' : hasToday ? '⏰ 今天有提醒' : '⏰ 即將到來的提醒', html);
+}
+function enableNotify() {
+  if (!('Notification' in window)) return toast('這個瀏覽器不支援系統通知');
+  if (Notification.permission === 'denied') return toast('通知已被封鎖，請到瀏覽器的網站設定開啟');
+  Notification.requestPermission().then(p => {
+    updateNotifyBtn();
+    toast(p === 'granted' ? '🔔 已開啟，開啟手帳時會顯示通知' : '未開啟通知');
+    if (p === 'granted') sysNotify('☁️ 大耳狗手帳', '通知測試成功！');
+  });
+}
+function updateNotifyBtn() {
+  const b = $('btn-notify'); if (!b) return;
+  const ok = 'Notification' in window && Notification.permission === 'granted';
+  b.textContent = ok ? '已開啟 ✓' : '開啟'; b.classList.toggle('on', ok);
+}
+
 /* ================= 初始化 ================= */
-function renderAll() { renderHeader(); renderCalendar(); renderTrips(); renderExpenses(); renderNotes(); renderPeriod(); renderSettings(); }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
-applyTheme(); renderAll();
-(function remind() {
-  const today = fmt(new Date()), tm = addDays(today, 1), a = dayInfo(today), b = dayInfo(tm);
-  const msgs = [];
-  a.events.forEach(e => msgs.push('今天：' + e.title)); b.events.forEach(e => msgs.push('明天：' + e.title));
-  arr('trips').forEach(t => { if (t.start === today) msgs.push('今天出發：' + t.title); else if (t.start === tm) msgs.push('明天出發：' + t.title); });
-  periodPredStarts().forEach(ds => { if (ds === today) msgs.push('今天預測經期開始 🌸'); else if (ds === tm) msgs.push('明天預測經期開始 🌸'); });
-  if (msgs.length) setTimeout(() => toast('⏰ ' + msgs.slice(0, 2).join('、') + (msgs.length > 2 ? '…' : '')), 600);
+function renderTab(t) {
+  ({ calendar: renderCalendar, trips: renderTrips, expenses: renderExpenses, life: renderNotes, period: renderPeriod, settings: renderSettings })[t]();
+}
+function renderAll() { renderHeader(); renderTab(ui.tab); }
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeSheet(); return; }
+  const tag = (document.activeElement && document.activeElement.tagName) || '';
+  if (ui.tab === 'calendar' && !$('sheet').classList.contains('on') && !/INPUT|TEXTAREA|SELECT/.test(tag)) {
+    if (e.key === 'ArrowLeft') changeMonth(-1); else if (e.key === 'ArrowRight') changeMonth(1);
+  }
+});
+(function swipeMonth() {
+  const el = $('cal-days'); let x0 = null, y0 = 0;
+  el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  el.addEventListener('touchend', e => {
+    if (x0 == null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) changeMonth(dx < 0 ? 1 : -1);
+  }, { passive: true });
 })();
+applyTheme(); renderAll();
+setTimeout(() => showReminders(false), 700);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { renderHeader(); showReminders(false); } });
 </script>
 </body>
 </html>
