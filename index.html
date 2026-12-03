@@ -366,8 +366,7 @@ button, .item, .day, .trip-top, .plan { -webkit-user-select: none; user-select: 
 .tw { display: inline-block; margin: 0 5px; white-space: nowrap; }
 .tl { display: inline-block; text-shadow: 0 2px 0 #fff, 0 0 12px rgba(255,255,255,.9), 0 3px 8px rgba(74,144,226,.25);
   animation: tlpop .7s cubic-bezier(.3,1.7,.5,1) calc(var(--i) * .07s) both, tlwave 2.8s ease-in-out calc(1.4s + var(--i) * .1s) infinite; }
-.tw.k .tl { color: #2B95E8; } .tw.y .tl { color: #FF6B8B; }
-.tw.a .tl { color: #7A8B99; font-size: .62em; font-style: italic; font-weight: 700; }
+.tw.k .tl { color: #2B95E8; } .tw.y .tl { color: #FF6B8B; } .tw.a .tl { color: #7A8B99; font-size: .62em; font-style: italic; font-weight: 700; }
 [data-theme="dark"] .tl { text-shadow: 0 2px 8px rgba(0,0,0,.45); }
 [data-theme="dark"] .tw.k .tl { color: #7CC6FE; } [data-theme="dark"] .tw.y .tl { color: #FFB3C6; } [data-theme="dark"] .tw.a .tl { color: #C4D4E2; }
 @keyframes tlpop { from { opacity: 0; transform: translateY(16px) scale(.4) rotate(-12deg); } to { opacity: 1; transform: none; } }
@@ -518,7 +517,7 @@ button, .item, .day, .trip-top, .plan { -webkit-user-select: none; user-select: 
       </div>
       <div class="card">
         <div class="card-title"><span>⚙️ 預設週期</span></div>
-        <div class="sub" style="margin:-6px 0 8px">紀錄不足 2 次時使用；有 2 次以上會自動以最近紀錄的平均值預測。</div>
+        <div class="sub" style="margin:-6px 0 8px">紀錄不足 2 次時使用；有 2 次以上會自動以最近紀錄的平均週期預測。</div>
         <div class="set-row"><span>週期天數</span><input class="inp" id="p-cycle" type="number" inputmode="numeric" min="15" max="60"></div>
         <div class="set-row"><span>經期天數</span><input class="inp" id="p-len" type="number" inputmode="numeric" min="1" max="15"></div>
         <button class="btn-primary" style="margin-top:10px" onclick="savePeriodSettings()">儲存</button>
@@ -548,11 +547,10 @@ button, .item, .day, .trip-top, .plan { -webkit-user-select: none; user-select: 
         <button class="btn-primary" style="margin-top:10px" onclick="saveMembers()">儲存成員</button>
       </div>
       <div class="card">
-        <div class="card-title">💱 匯率與預算</div>
-        <div class="sub" style="margin:-6px 0 8px">匯率＝1 外幣可換多少台幣，新增帳目時自動帶入。</div>
-        <div id="rate-list"></div>
+        <div class="card-title">🎯 每月預算</div>
+        <div class="sub" style="margin:-6px 0 8px">設定每月支出上限（台幣），方便在記帳頁追蹤預算進度。</div>
         <div class="set-row"><span>🎯 每月預算（<span class="gl"></span>，台幣）</span><input class="inp" id="set-budget" type="number" inputmode="decimal" placeholder="0＝不設定"></div>
-        <button class="btn-primary" style="margin-top:10px" onclick="saveRates()">儲存匯率與預算</button>
+        <button class="btn-primary" style="margin-top:10px" onclick="saveBudget()">儲存預算</button>
       </div>
       <div class="card">
         <div class="card-title">💾 資料與手機日曆同步</div>
@@ -594,7 +592,6 @@ button, .item, .day, .trip-top, .plan { -webkit-user-select: none; user-select: 
 const KEY = 'cinnamoroll_cloud_planner_v3';
 const OLD_KEYS = ['cinnamoroll_cloud_planner_v2', 'cinnamoroll_cloud_planner_v1'];
 const DEFAULT_MEMBERS = { family: ['Kevin', 'Yuki'], friends: [] };
-const CURRENCIES = { TWD: { n: '台幣', r: 1 }, JPY: { n: '日圓', r: 0.21 }, USD: { n: '美金', r: 32 }, KRW: { n: '韓元', r: 0.024 }, EUR: { n: '歐元', r: 35 }, CNY: { n: '人民幣', r: 4.4 }, HKD: { n: '港幣', r: 4.1 }, THB: { n: '泰銖', r: 0.9 } };
 const CATS = [
   { k: 'food', n: '餐飲', e: '🍜', c: '#FF9F68' }, { k: 'transport', n: '交通', e: '🚆', c: '#5BB5F0' },
   { k: 'stay', n: '住宿', e: '🏨', c: '#9B8CFF' }, { k: 'shop', n: '購物', e: '🛍️', c: '#FF8FAB' },
@@ -638,13 +635,12 @@ const $ = id => document.getElementById(id);
 
 /* ================= 狀態 ================= */
 function defaultState() {
-  const rates = {}; Object.keys(CURRENCIES).forEach(k => rates[k] = CURRENCIES[k].r);
   const two = () => ({ family: [], friends: [] });
   return {
     v: 3, group: 'family', dark: false,
     sync: { enabled: true, room: 'kevin-yuki-love-note' },
     members: { family: [...DEFAULT_MEMBERS.family], friends: [...DEFAULT_MEMBERS.friends] },
-    rates, period: { records: [], cycle: 28, len: 5 }, budget: { family: 0, friends: 0 },
+    period: { records: [], cycle: 28, len: 5 }, budget: { family: 0, friends: 0 },
     trips: two(), events: two(), expenses: two(), notes: two(), deletedNotes: []
   };
 }
@@ -652,7 +648,7 @@ function migrate(old) {
   const s = defaultState();
   ['family'].forEach(g => {
     s.trips[g] = (old.trips?.[g] || []).map(t => ({ id: String(t.id), icon: '✈️', title: t.title, start: t.date, end: t.date, time: t.time || '', place: t.note || '', note: '', budget: 0, checklist: [], plan: [] }));
-    s.expenses[g] = (old.expenses?.[g] || []).map(e => ({ id: String(e.id), title: e.title, amount: e.amount, currency: 'TWD', rate: 1, payer: e.payer, participants: e.splitMode === 'all' ? [...s.members[g]] : [e.payer], cat: 'other', date: fmt(new Date(Number(e.id) || Date.now())), tripId: '', note: '' }));
+    s.expenses[g] = (old.expenses?.[g] || []).map(e => ({ id: String(e.id), title: e.title, amount: e.amount, payer: e.payer, participants: e.splitMode === 'all' ? [...s.members[g]] : [e.payer], cat: 'other', date: fmt(new Date(Number(e.id) || Date.now())), tripId: '', note: '' }));
     s.notes[g] = (old.lifeNotes?.[g] || []).map(n => ({ ...n, id: String(n.id), updatedAt: n.updatedAt || Date.now() }));
   });
   s.group = 'family';
@@ -662,7 +658,7 @@ function normalize(o) {
   const d = defaultState();
   const s = { ...d, ...o };
   s.sync = { ...d.sync, ...(o.sync || {}) };
-  ['members', 'rates', 'budget'].forEach(k => s[k] = { ...d[k], ...(o[k] || {}) });
+  ['members', 'budget'].forEach(k => s[k] = { ...d[k], ...(o[k] || {}) });
   ['trips', 'events', 'expenses', 'notes'].forEach(k => s[k] = { family: [], friends: [], ...(o[k] || {}) });
   s.deletedNotes = Array.isArray(o.deletedNotes) ? o.deletedNotes.slice(-200) : [];
   s.group = 'family';
@@ -766,7 +762,6 @@ function initCoupleSync() {
     mqttConnected = true;
     setSyncStatus(`已連線共用頻道（暗號：${state.sync.room}）`, 'ok');
     client.subscribe(noteTopic(), { qos: 1 }, () => {
-      // 若本機有資料，稍後若雲端沒舊資料則自動補推一次
       setTimeout(() => {
         if ((state.notes.family || []).length > 0 && !_lastPushedHash) {
           pushNotesNow(true);
@@ -890,7 +885,7 @@ function dayInfo(ds) {
     exps: arr('expenses').filter(e => e.date === ds)
   };
 }
-const twd = e => (Number(e.amount) || 0) * (Number(e.rate) || 1);
+const twd = e => Number(e.amount) || 0;
 const catOf = k => CATS.find(c => c.k === k) || CATS[CATS.length - 1];
 const tripSpent = id => arr('expenses').filter(e => e.tripId === id).reduce((s, e) => s + twd(e), 0);
 const evCatLabel = v => (EV_CATS.find(c => c.v === v) || EV_CATS[0]).l;
@@ -1120,12 +1115,12 @@ function openNoteForm(id, date) {
       v.title = v.title || `${v.date} 的共用記事`;
       v.updatedAt = Date.now();
       if (n) Object.assign(n, v); else arr('notes').unshift({ id: uid(), ...v });
-      persist(false); // 觸發同步給另一半
+      persist(false);
     },
     del: n ? () => {
       state.deletedNotes = [...new Set([...(state.deletedNotes || []), id])].slice(-200);
       state.notes[state.group] = arr('notes').filter(x => x.id !== id);
-      persist(false); // 同步刪除狀態給另一半
+      persist(false);
     } : null
   });
 }
@@ -1138,19 +1133,16 @@ function openExpenseForm(id, date, tripId) {
     fields: [
       { key: 'title', label: '項目名稱', ph: '例：晚餐海鮮餐廳', req: true },
       { key: 'cat', label: '分類', type: 'chips', options: CATS.map(c => ({ v: c.k, l: c.e + ' ' + c.n })) },
-      { key: 'amount', label: '金額', type: 'number', half: true, req: true },
-      { key: 'currency', label: '幣別', type: 'select', half: true, options: Object.keys(CURRENCIES).map(k => ({ v: k, l: `${k} ${CURRENCIES[k].n}` })), on: "document.getElementById('f_rate').value=state.rates[this.value]" },
-      { key: 'rate', label: '匯率（1 外幣＝多少台幣）', type: 'number', half: true, req: true },
+      { key: 'amount', label: '金額（台幣）', type: 'number', half: true, req: true },
       { key: 'date', label: '日期', type: 'date', half: true, req: true },
       { key: 'payer', label: '誰先付', type: 'select', options: ms.map(m => ({ v: m, l: m })) },
       { key: 'participants', label: '分攤成員（只選付款人＝不需分帳）', type: 'members', options: ms, req: true },
       { key: 'tripId', label: '歸屬旅程', type: 'select', options: [{ v: '', l: '（不歸屬）' }, ...arr('trips').map(t => ({ v: t.id, l: `${t.icon || '✈️'} ${t.title}` }))] },
       { key: 'note', label: '備註', ph: '選填' }
     ],
-    values: e ? { ...e } : { cat: 'food', currency: 'TWD', rate: state.rates.TWD || 1, date: date || ui.sel, payer: ms.includes('Kevin') ? 'Kevin' : ms[0], participants: [...members()], tripId: tripId || '' },
+    values: e ? { ...e } : { cat: 'food', date: date || ui.sel, payer: ms.includes('Kevin') ? 'Kevin' : ms[0], participants: [...members()], tripId: tripId || '' },
     save: v => {
       if (v.amount <= 0) return '金額要大於 0';
-      if (v.rate <= 0) return '匯率要大於 0';
       if (e) Object.assign(e, v); else arr('expenses').unshift({ id: uid(), ...v });
       persist(true);
     },
@@ -1389,7 +1381,7 @@ function renderExpenseList() {
   $('exp-count').textContent = `${list.length} 筆`;
   $('exp-list').innerHTML = list.length ? list.map(e => {
     const ps = e.participants || [], trip = e.tripId ? arr('trips').find(t => t.id === e.tripId) : null, c = catOf(e.cat);
-    return `<div class="item exp" onclick="openExpenseForm('${e.id}')"><div style="font-size:22px">${c.e}</div><div class="grow"><b>${esc(e.title)}</b><div class="sub">${e.date.slice(5)} ・ ${esc(e.payer)} 先付 ・ ${ps.length <= 1 && ps[0] === e.payer ? '僅記錄' : ps.length + ' 人分攤'}${trip ? ' ・ ' + esc(trip.icon || '✈️') + esc(trip.title) : ''}</div></div><div style="text-align:right"><span class="badge green">$${money(twd(e))}</span>${e.currency !== 'TWD' ? `<div class="sub">${e.currency} ${Number(e.amount).toLocaleString()}</div>` : ''}</div></div>`;
+    return `<div class="item exp" onclick="openExpenseForm('${e.id}')"><div style="font-size:22px">${c.e}</div><div class="grow"><b>${esc(e.title)}</b><div class="sub">${e.date.slice(5)} ・ ${esc(e.payer)} 先付 ・ ${ps.length <= 1 && ps[0] === e.payer ? '僅記錄' : ps.length + ' 人分攤'}${trip ? ' ・ ' + esc(trip.icon || '✈️') + esc(trip.title) : ''}</div></div><div style="text-align:right"><span class="badge green">$${money(twd(e))}</span></div></div>`;
   }).join('') : `<div class="empty">沒有符合的帳目</div>`;
 }
 function settle(list) {
@@ -1462,7 +1454,6 @@ function renderSettings() {
   if ($('set-sync-room')) $('set-sync-room').value = (state.sync && state.sync.room) || 'kevin-yuki-love-note';
   if ($('sw-sync')) $('sw-sync').classList.toggle('on', !!(state.sync && state.sync.enabled));
   $('set-members').value = members().join(',');
-  $('rate-list').innerHTML = Object.keys(CURRENCIES).filter(k => k !== 'TWD').map(k => `<div class="set-row"><span>${k} ${CURRENCIES[k].n}</span><input class="inp" id="rate-${k}" type="number" step="any" inputmode="decimal" value="${state.rates[k]}"></div>`).join('');
   $('set-budget').value = state.budget[state.group] || '';
   let size = 0; try { size = (localStorage.getItem(KEY) || '').length; } catch (e) { }
   $('storage-info').textContent = `資料已儲存在本機（約 ${(size / 1024).toFixed(1)} KB），生活記事本已啟用夫妻雲端同步。建議定期「匯出備份」。`;
@@ -1495,20 +1486,19 @@ function saveMembers() {
   }
   state.members[state.group] = uniq; persist(true); toast('☁️ 成員已更新');
 }
-function saveRates() {
-  Object.keys(CURRENCIES).filter(k => k !== 'TWD').forEach(k => { const v = parseFloat($('rate-' + k).value); if (v > 0) state.rates[k] = v; });
+function saveBudget() {
   state.budget[state.group] = Math.max(0, parseFloat($('set-budget').value) || 0);
-  persist(true); toast('☁️ 已儲存');
+  persist(true); toast('☁️ 預算已儲存');
 }
 function download(name, text, mime) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: mime })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 function exportJSON() { download(`cinnamoroll-backup-${fmt(new Date())}.json`, JSON.stringify(state, null, 2), 'application/json'); toast('⬇️ 已匯出備份'); }
 function exportCSV() {
-  const rows = [['日期', '項目', '分類', '金額', '幣別', '匯率', '台幣', '付款人', '分攤成員', '旅程', '備註']];
+  const rows = [['日期', '項目', '分類', '金額（台幣）', '付款人', '分攤成員', '旅程', '備註']];
   arr('expenses').slice().sort((a, b) => a.date.localeCompare(b.date)).forEach(e => {
     const t = arr('trips').find(x => x.id === e.tripId);
-    rows.push([e.date, e.title, catOf(e.cat).n, e.amount, e.currency, e.rate, Math.round(twd(e)), e.payer, (e.participants || []).join('、'), t ? t.title : '', e.note || '']);
+    rows.push([e.date, e.title, catOf(e.cat).n, Math.round(twd(e)), e.payer, (e.participants || []).join('、'), t ? t.title : '', e.note || '']);
   });
   const csv = rows.map(r => r.map(c => `"${String(c == null ? '' : c).replace(/"/g, '""')}"`).join(',')).join('\r\n');
   download(`記帳-${fmt(new Date())}.csv`, '\ufeff' + csv, 'text/csv;charset=utf-8');
