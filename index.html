@@ -94,7 +94,6 @@
     .app { width: 100%; max-width: var(--appw); background: var(--bg); min-height: 100vh; padding-bottom: 110px; position: relative; box-shadow: 0 0 30px var(--shadow); transition: max-width .2s ease; }
     @media (min-width: 900px) { .app.wide { --appw: 980px; } }
 
-    /* ---------- Header ---------- */
     .header { background: linear-gradient(180deg, var(--hd1) 0%, var(--hd2) 65%, var(--hd3) 100%); padding: 14px 16px 22px; border-bottom-left-radius: 34px; border-bottom-right-radius: 34px; text-align: center; position: relative; overflow: hidden; box-shadow: 0 4px 14px var(--shadow); }
     .cloud { position: absolute; height: 16px; width: 56px; background: #fff; border-radius: 99px; opacity: .55; animation: drift 18s linear infinite; }
     .cloud::before { content: ''; position: absolute; left: 10px; top: -9px; width: 26px; height: 22px; background: #fff; border-radius: 50%; }
@@ -116,7 +115,6 @@
     .tab.on { display: block; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-    /* ---------- Cards ---------- */
     .card { background: var(--card); border-radius: 24px; padding: 16px; margin-bottom: 16px; box-shadow: 0 6px 16px var(--shadow); border: 2px solid var(--line); }
     .card-title { font-size: 16px; font-weight: 900; margin: 0 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--primary); }
     .sub-title { font-size: 14px; font-weight: 900; margin: 14px 0 8px; display: flex; justify-content: space-between; align-items: center; }
@@ -146,7 +144,6 @@
     .fld textarea { resize: vertical; min-height: 84px; line-height: 1.5; }
     .inp:focus, .fld input:focus, .fld select:focus, .fld textarea:focus, .search-input:focus { border-color: var(--primary); }
 
-    /* ---------- Calendar ---------- */
     .cal-layout { display: block; }
     @media (min-width: 900px) { .app.wide .cal-layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; align-items: start; } .app.wide .cal-layout .card { margin-bottom: 0; } .app.wide .cal-layout > div { display: flex; flex-direction: column; gap: 16px; } }
     .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
@@ -188,13 +185,11 @@
     .note-body { font-size: 13.5px; line-height: 1.65; white-space: pre-wrap; margin-top: 6px; }
     .scroll { max-height: 340px; overflow-y: auto; }
 
-    /* ---------- Sync Status Bar ---------- */
     .sync-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--soft); border: 1.5px solid var(--field-line); border-radius: 16px; padding: 8px 12px; margin-bottom: 12px; font-size: 12px; }
     .sync-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #A0AEC0; margin-right: 6px; }
     .sync-dot.ok { background: var(--green); box-shadow: 0 0 6px var(--green); }
     .sync-dot.busy { background: #FFB703; }
 
-    /* ---------- Trips ---------- */
     .chips-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
     .trip-card { border-radius: 22px; background: var(--field); border: 2px solid var(--line); margin-bottom: 12px; overflow: hidden; }
     .trip-top { padding: 14px; display: flex; gap: 12px; align-items: center; cursor: pointer; }
@@ -213,7 +208,6 @@
     .ck span { flex: 1; }
     .x { border: none; background: transparent; color: var(--sub); font-size: 13px; padding: 2px 6px; }
 
-    /* ---------- Expenses ---------- */
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .stat { background: var(--field); border-radius: 16px; padding: 10px 6px; text-align: center; }
     .stat b { display: block; font-size: 17px; font-weight: 900; color: var(--primary); }
@@ -230,13 +224,11 @@
     .filters .search-input { grid-column: span 2; }
     .filters select { padding: 9px 12px; border-radius: 14px; border: 2px solid var(--field-line); background: var(--field); color: var(--text); font-size: 13px; width: 100%; }
 
-    /* ---------- Life ---------- */
     .mood-bars .mb { display: flex; align-items: center; gap: 8px; font-size: 12.5px; margin: 5px 0; }
     .mood-bars .mb .bar { flex: 1; margin: 0; }
     .mood-bars .mb span:first-child { width: 58px; }
     .mood-bars .mb span:last-child { width: 22px; text-align: right; font-weight: 700; }
 
-    /* ---------- Bottom nav / FAB ---------- */
     .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: var(--appw); background: var(--card); display: flex; justify-content: space-around; padding: 9px 0 calc(12px + env(safe-area-inset-bottom)); border-top-left-radius: 26px; border-top-right-radius: 26px; box-shadow: 0 -4px 16px var(--shadow); z-index: 20; transition: max-width .2s; }
     .nav-item { display: flex; flex-direction: column; align-items: center; gap: 2px; background: none; border: none; color: var(--sub); font-size: 11.5px; padding: 2px 8px; position: relative; }
     .nav-item span:first-child { font-size: 20px; transition: transform .2s; }
@@ -246,7 +238,6 @@
     .fab:active { transform: scale(.9) rotate(90deg); }
     .fab.hide { display: none; }
 
-    /* ---------- Sheet / toast ---------- */
     .mask { position: fixed; inset: 0; background: rgba(20, 40, 70, .45); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 40; backdrop-filter: blur(2px); }
     .mask.on { opacity: 1; pointer-events: auto; }
     .sheet { position: fixed; bottom: 0; left: 50%; transform: translate(-50%, 105%); width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; background: var(--card); border-top-left-radius: 28px; border-top-right-radius: 28px; padding: 10px 18px calc(22px + env(safe-area-inset-bottom)); z-index: 41; transition: transform .3s cubic-bezier(.2,.9,.3,1); box-shadow: 0 -8px 30px rgba(0,0,0,.2); }
@@ -271,109 +262,94 @@
     .switch.on { background: var(--primary); } .switch.on::after { transform: translateX(22px); }
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   </style>
-<style id="polish">
-/* ===== 美化覆蓋層 ===== */
-:root { --ring: rgba(74,144,226,.38); }
-body { background-attachment: fixed; }
-.app { padding-bottom: 132px; }
-::-webkit-scrollbar { width: 6px; height: 6px; } ::-webkit-scrollbar-thumb { background: var(--field-line); border-radius: 9px; }
-:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
-button, .item, .day, .trip-top, .plan { -webkit-user-select: none; user-select: none; }
-
-/* header */
-.header { padding: 16px 16px 26px; background:
-  radial-gradient(circle at 18% 0%, rgba(255,255,255,.65), transparent 52%),
-  radial-gradient(circle at 92% 30%, rgba(255,255,255,.35), transparent 40%),
-  linear-gradient(180deg, var(--hd1) 0%, var(--hd2) 65%, var(--hd3) 100%); }
-.star { position: absolute; color: #fff; pointer-events: none; animation: twinkle 3.2s ease-in-out infinite; text-shadow: 0 0 8px rgba(255,255,255,.9); }
-.star.s1 { top: 16px; left: 24%; font-size: 14px; } .star.s2 { top: 56px; right: 20%; font-size: 18px; animation-delay: 1s; } .star.s3 { top: 98px; left: 14%; font-size: 12px; animation-delay: 2s; }
-@keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.8) rotate(0); } 50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
-.badge-title { background: linear-gradient(135deg, #fff, #EEF8FF); letter-spacing: .5px; box-shadow: 0 5px 14px var(--shadow), inset 0 -2px 0 rgba(74,144,226,.14); }
-[data-theme="dark"] .badge-title { background: linear-gradient(135deg, var(--card), var(--soft)); }
-.today-line { display: inline-block; margin-top: 10px; padding: 4px 14px; border-radius: 99px; background: rgba(255,255,255,.62); backdrop-filter: blur(6px); box-shadow: 0 2px 6px var(--shadow); }
-[data-theme="dark"] .today-line { background: rgba(0,0,0,.28); }
-.icon-btn { box-shadow: 0 2px 8px var(--shadow); }
-.header { text-align: center; }
-
-/* cards & items */
-.card { border-radius: 26px; border: 1.5px solid var(--line); box-shadow: 0 10px 26px -10px var(--shadow); }
-.card-title { font-size: 16.5px; letter-spacing: .3px; }
-.tab.on > .card, .tab.on .cal-layout > div > .card { animation: rise .5s cubic-bezier(.2,.8,.3,1) both; }
-.tab.on > .card:nth-child(2), .tab.on .cal-layout > div > .card:nth-child(2) { animation-delay: .06s; }
-.tab.on > .card:nth-child(3) { animation-delay: .12s; } .tab.on > .card:nth-child(4) { animation-delay: .18s; }
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-.item { border-radius: 16px; box-shadow: 0 1px 0 var(--line), 0 4px 10px -6px var(--shadow); transition: transform .12s, box-shadow .15s; }
-@media (hover: hover) { .item:hover { transform: translateY(-1px); box-shadow: 0 6px 14px -6px var(--shadow); } .card:hover { box-shadow: 0 14px 30px -10px var(--shadow); } }
-.stat { background: linear-gradient(180deg, var(--field), var(--soft)); border: 1.5px solid var(--line); }
-.stat b { font-size: 18px; }
-.empty { padding: 20px 0; line-height: 1.7; }
-.trip-card { border-radius: 24px; box-shadow: 0 4px 12px -8px var(--shadow); }
-.trip-ico { box-shadow: 0 4px 10px var(--shadow); }
-.split-box { border-radius: 20px; }
-
-/* buttons */
-.btn-primary { border-radius: 20px; padding: 14px; box-shadow: 0 6px 14px -4px var(--shadow); }
-@media (hover: hover) { .btn-primary:hover { filter: brightness(1.05); } .mini:hover { border-color: var(--primary); } }
-.mini { font-weight: 700; }
-.mini.on { box-shadow: 0 3px 8px -3px var(--shadow); }
-.nav-btn { box-shadow: 0 2px 6px -2px var(--shadow); }
-
-/* calendar */
-.cal-grid { gap: 5px; }
-.day { border-radius: 16px; min-height: 60px; background: var(--field); }
-.day.holiday { background: #FFF2F5; border-color: #FFD0DC; }
-[data-theme="dark"] .day.holiday { background: #362028; border-color: #5C2E3E; }
-.day.sel { background: var(--soft); }
-.day.today .solar { background: var(--primary); color: #fff; border-radius: 50%; width: 26px; height: 26px; display: grid; place-items: center; font-size: 13px; box-shadow: 0 2px 6px var(--shadow); }
-.day.today .solar.off { background: var(--danger); color: #fff; }
-.day.today { background: var(--yellow); }
-.day.today.period { background: #FFD3DE; }
-[data-theme="dark"] .day.today.period { background: #5A2E3E; }
-.cell-label { text-align: left; }
-.pill { display: block; font-style: normal; border-radius: 6px; padding: 0 5px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; line-height: 1.5; text-align: left; }
-.pill.trip { background: var(--pink); color: #C2456A; } .pill.event { background: var(--soft); color: var(--primary); } .pill.more { background: transparent; color: var(--sub); }
-[data-theme="dark"] .pill.trip { color: #FFB3C6; }
-@media (min-width: 900px) { .app.wide .day { min-height: 88px; } }
-
-/* bottom nav (floating) */
-.bottom-nav { bottom: max(8px, env(safe-area-inset-bottom)); width: calc(100% - 20px); max-width: calc(var(--appw) - 20px); border-radius: 28px; padding: 7px 4px; border: 1.5px solid var(--line);
-  background: color-mix(in srgb, var(--card) 86%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 10px 30px -8px var(--shadow); }
-.nav-item { font-size: 11px; padding: 5px 6px; border-radius: 18px; min-width: 48px; transition: background .2s, color .2s; font-weight: 700; }
-.nav-item.on { background: var(--soft); }
-.nav-item span:first-child { font-size: 19px; }
-.fab { bottom: 104px; border-width: 3px; animation: fabpulse 3.5s ease-out infinite; }
-@keyframes fabpulse { 0% { box-shadow: 0 6px 16px var(--shadow), 0 0 0 0 var(--ring); } 70%,100% { box-shadow: 0 6px 16px var(--shadow), 0 0 0 16px rgba(74,144,226,0); } }
-
-/* sheet & toast */
-.sheet { border-top-left-radius: 32px; border-top-right-radius: 32px; }
-.mask { backdrop-filter: blur(4px); }
-.toast { backdrop-filter: blur(8px); bottom: 112px; box-shadow: 0 8px 20px rgba(0,0,0,.25); }
-.chip { transition: all .12s; } .chip:active { transform: scale(.94); }
-
-.icon-btn { position: relative; }
-.bell-n { position: absolute; top: -4px; right: -4px; min-width: 17px; height: 17px; border-radius: 99px; background: var(--danger); color: #fff; font-size: 10px; font-weight: 900; display: none; place-items: center; padding: 0 4px; border: 2px solid #fff; }
-.pmark { position: absolute; top: 2px; right: 3px; font-size: 10px; line-height: 1; }
-.day.pred .pmark { opacity: .55; }
-.pill.period { background: #FFD3DE; color: #C2456A; }
-[data-theme="dark"] .pill.period { background: #5A2E3E; color: #FFB3C6; }
-.cell-label { display: block; width: 100%; margin-top: 2px; padding: 0 1px; }
-@media (max-width: 899px) {
-  .pill { font-size: 9px; padding: 0 3px; border-radius: 5px; margin-top: 1px; }
-  .pill.period { display: none; }
-  .day { padding-bottom: 5px; }
-}
-.anim-title { margin: 8px 0 8px; font-size: 28px; font-weight: 900; line-height: 1.2; position: relative; z-index: 1; cursor: pointer; letter-spacing: .5px; }
-.tw { display: inline-block; margin: 0 5px; white-space: nowrap; }
-.tl { display: inline-block; text-shadow: 0 2px 0 #fff, 0 0 12px rgba(255,255,255,.9), 0 3px 8px rgba(74,144,226,.25);
-  animation: tlpop .7s cubic-bezier(.3,1.7,.5,1) calc(var(--i) * .07s) both, tlwave 2.8s ease-in-out calc(1.4s + var(--i) * .1s) infinite; }
-.tw.k .tl { color: #2B95E8; } .tw.y .tl { color: #FF6B8B; } .tw.a .tl { color: #7A8B99; font-size: .62em; font-style: italic; font-weight: 700; }
-[data-theme="dark"] .tl { text-shadow: 0 2px 8px rgba(0,0,0,.45); }
-[data-theme="dark"] .tw.k .tl { color: #7CC6FE; } [data-theme="dark"] .tw.y .tl { color: #FFB3C6; } [data-theme="dark"] .tw.a .tl { color: #C4D4E2; }
-@keyframes tlpop { from { opacity: 0; transform: translateY(16px) scale(.4) rotate(-12deg); } to { opacity: 1; transform: none; } }
-@keyframes tlwave { 0%, 55%, 100% { transform: translateY(0); } 25% { transform: translateY(-7px) rotate(-3deg); } }
-@media (max-width: 380px) { .anim-title { font-size: 24px; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
-</style>
+  <style id="polish">
+    :root { --ring: rgba(74,144,226,.38); }
+    body { background-attachment: fixed; }
+    .app { padding-bottom: 132px; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; } ::-webkit-scrollbar-thumb { background: var(--field-line); border-radius: 9px; }
+    :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+    button, .item, .day, .trip-top, .plan { -webkit-user-select: none; user-select: none; }
+    .header { padding: 16px 16px 26px; background:
+      radial-gradient(circle at 18% 0%, rgba(255,255,255,.65), transparent 52%),
+      radial-gradient(circle at 92% 30%, rgba(255,255,255,.35), transparent 40%),
+      linear-gradient(180deg, var(--hd1) 0%, var(--hd2) 65%, var(--hd3) 100%); }
+    .star { position: absolute; color: #fff; pointer-events: none; animation: twinkle 3.2s ease-in-out infinite; text-shadow: 0 0 8px rgba(255,255,255,.9); }
+    .star.s1 { top: 16px; left: 24%; font-size: 14px; } .star.s2 { top: 56px; right: 20%; font-size: 18px; animation-delay: 1s; } .star.s3 { top: 98px; left: 14%; font-size: 12px; animation-delay: 2s; }
+    @keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.8) rotate(0); } 50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
+    .badge-title { background: linear-gradient(135deg, #fff, #EEF8FF); letter-spacing: .5px; box-shadow: 0 5px 14px var(--shadow), inset 0 -2px 0 rgba(74,144,226,.14); }
+    [data-theme="dark"] .badge-title { background: linear-gradient(135deg, var(--card), var(--soft)); }
+    .today-line { display: inline-block; margin-top: 10px; padding: 4px 14px; border-radius: 99px; background: rgba(255,255,255,.62); backdrop-filter: blur(6px); box-shadow: 0 2px 6px var(--shadow); }
+    [data-theme="dark"] .today-line { background: rgba(0,0,0,.28); }
+    .icon-btn { box-shadow: 0 2px 8px var(--shadow); }
+    .card { border-radius: 26px; border: 1.5px solid var(--line); box-shadow: 0 10px 26px -10px var(--shadow); }
+    .card-title { font-size: 16.5px; letter-spacing: .3px; }
+    .tab.on > .card, .tab.on .cal-layout > div > .card { animation: rise .5s cubic-bezier(.2,.8,.3,1) both; }
+    .tab.on > .card:nth-child(2), .tab.on .cal-layout > div > .card:nth-child(2) { animation-delay: .06s; }
+    .tab.on > .card:nth-child(3) { animation-delay: .12s; } .tab.on > .card:nth-child(4) { animation-delay: .18s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .item { border-radius: 16px; box-shadow: 0 1px 0 var(--line), 0 4px 10px -6px var(--shadow); transition: transform .12s, box-shadow .15s; }
+    @media (hover: hover) { .item:hover { transform: translateY(-1px); box-shadow: 0 6px 14px -6px var(--shadow); } .card:hover { box-shadow: 0 14px 30px -10px var(--shadow); } }
+    .stat { background: linear-gradient(180deg, var(--field), var(--soft)); border: 1.5px solid var(--line); }
+    .stat b { font-size: 18px; }
+    .empty { padding: 20px 0; line-height: 1.7; }
+    .trip-card { border-radius: 24px; box-shadow: 0 4px 12px -8px var(--shadow); }
+    .trip-ico { box-shadow: 0 4px 10px var(--shadow); }
+    .split-box { border-radius: 20px; }
+    .btn-primary { border-radius: 20px; padding: 14px; box-shadow: 0 6px 14px -4px var(--shadow); }
+    @media (hover: hover) { .btn-primary:hover { filter: brightness(1.05); } .mini:hover { border-color: var(--primary); } }
+    .mini { font-weight: 700; }
+    .mini.on { box-shadow: 0 3px 8px -3px var(--shadow); }
+    .nav-btn { box-shadow: 0 2px 6px -2px var(--shadow); }
+    .cal-grid { gap: 5px; }
+    .day { border-radius: 16px; min-height: 60px; background: var(--field); }
+    .day.holiday { background: #FFF2F5; border-color: #FFD0DC; }
+    [data-theme="dark"] .day.holiday { background: #362028; border-color: #5C2E3E; }
+    .day.sel { background: var(--soft); }
+    .day.today .solar { background: var(--primary); color: #fff; border-radius: 50%; width: 26px; height: 26px; display: grid; place-items: center; font-size: 13px; box-shadow: 0 2px 6px var(--shadow); }
+    .day.today .solar.off { background: var(--danger); color: #fff; }
+    .day.today { background: var(--yellow); }
+    .day.today.period { background: #FFD3DE; }
+    [data-theme="dark"] .day.today.period { background: #5A2E3E; }
+    .cell-label { text-align: left; }
+    .pill { display: block; font-style: normal; border-radius: 6px; padding: 0 5px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; line-height: 1.5; text-align: left; }
+    .pill.trip { background: var(--pink); color: #C2456A; } .pill.event { background: var(--soft); color: var(--primary); } .pill.more { background: transparent; color: var(--sub); }
+    [data-theme="dark"] .pill.trip { color: #FFB3C6; }
+    @media (min-width: 900px) { .app.wide .day { min-height: 88px; } }
+    .bottom-nav { bottom: max(8px, env(safe-area-inset-bottom)); width: calc(100% - 20px); max-width: calc(var(--appw) - 20px); border-radius: 28px; padding: 7px 4px; border: 1.5px solid var(--line);
+      background: color-mix(in srgb, var(--card) 86%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 10px 30px -8px var(--shadow); }
+    .nav-item { font-size: 11px; padding: 5px 6px; border-radius: 18px; min-width: 48px; transition: background .2s, color .2s; font-weight: 700; }
+    .nav-item.on { background: var(--soft); }
+    .nav-item span:first-child { font-size: 19px; }
+    .fab { bottom: 104px; border-width: 3px; animation: fabpulse 3.5s ease-out infinite; }
+    @keyframes fabpulse { 0% { box-shadow: 0 6px 16px var(--shadow), 0 0 0 0 var(--ring); } 70%,100% { box-shadow: 0 6px 16px var(--shadow), 0 0 0 16px rgba(74,144,226,0); } }
+    .sheet { border-top-left-radius: 32px; border-top-right-radius: 32px; }
+    .mask { backdrop-filter: blur(4px); }
+    .toast { backdrop-filter: blur(8px); bottom: 112px; box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+    .chip { transition: all .12s; } .chip:active { transform: scale(.94); }
+    .icon-btn { position: relative; }
+    .bell-n { position: absolute; top: -4px; right: -4px; min-width: 17px; height: 17px; border-radius: 99px; background: var(--danger); color: #fff; font-size: 10px; font-weight: 900; display: none; place-items: center; padding: 0 4px; border: 2px solid #fff; }
+    .pmark { position: absolute; top: 2px; right: 3px; font-size: 10px; line-height: 1; }
+    .day.pred .pmark { opacity: .55; }
+    .pill.period { background: #FFD3DE; color: #C2456A; }
+    [data-theme="dark"] .pill.period { background: #5A2E3E; color: #FFB3C6; }
+    .cell-label { display: block; width: 100%; margin-top: 2px; padding: 0 1px; }
+    @media (max-width: 899px) {
+      .pill { font-size: 9px; padding: 0 3px; border-radius: 5px; margin-top: 1px; }
+      .pill.period { display: none; }
+      .day { padding-bottom: 5px; }
+    }
+    .anim-title { margin: 8px 0 8px; font-size: 28px; font-weight: 900; line-height: 1.2; position: relative; z-index: 1; cursor: pointer; letter-spacing: .5px; }
+    .tw { display: inline-block; margin: 0 5px; white-space: nowrap; }
+    .tl { display: inline-block; text-shadow: 0 2px 0 #fff, 0 0 12px rgba(255,255,255,.9), 0 3px 8px rgba(74,144,226,.25);
+      animation: tlpop .7s cubic-bezier(.3,1.7,.5,1) calc(var(--i) * .07s) both, tlwave 2.8s ease-in-out calc(1.4s + var(--i) * .1s) infinite; }
+    .tw.k .tl { color: #2B95E8; } .tw.y .tl { color: #FF6B8B; } .tw.a .tl { color: #7A8B99; font-size: .62em; font-style: italic; font-weight: 700; }
+    [data-theme="dark"] .tl { text-shadow: 0 2px 8px rgba(0,0,0,.45); }
+    [data-theme="dark"] .tw.k .tl { color: #7CC6FE; } [data-theme="dark"] .tw.y .tl { color: #FFB3C6; } [data-theme="dark"] .tw.a .tl { color: #C4D4E2; }
+    @keyframes tlpop { from { opacity: 0; transform: translateY(16px) scale(.4) rotate(-12deg); } to { opacity: 1; transform: none; } }
+    @keyframes tlwave { 0%, 55%, 100% { transform: translateY(0); } 25% { transform: translateY(-7px) rotate(-3deg); } }
+    @media (max-width: 380px) { .anim-title { font-size: 24px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+  </style>
 </head>
 <body>
 <div class="app wide" id="app">
@@ -402,13 +378,16 @@ button, .item, .day, .trip-top, .plan { -webkit-user-select: none; user-select: 
   </div>
 
   <div class="content">
-    <!-- 行事曆 -->
     <div id="tab-calendar" class="tab on">
+      <div class="sync-bar">
+        <div class="grow"><span class="sync-dot" id="cal-sync-dot"></span><span id="cal-sync-status">全行事曆夫妻同步準備中…</span></div>
+        <button class="mini" onclick="syncAllNow()">🔄 立即同步</button>
+      </div>
       <div class="cal-layout">
         <div>
           <div class="card" id="remind-card">
-            <div class="card-title"><span>⏰ 提醒事項</span><span class="row"><span class="badge" id="upcoming-count"></span><button class="mini on" onclick="openEventForm(null, ui.sel)">＋ 新增</button></span></div>
-            <div class="sub" style="margin:-6px 0 8px">點下方日曆的任一天就能新增提醒，提醒會在前一天跳出來</div>
+            <div class="card-title"><span>⏰ 提醒事項（工作／生活／排程全同步）</span><span class="row"><span class="badge" id="upcoming-count"></span><button class="mini on" onclick="openEventForm(null, ui.sel)">＋ 新增</button></span></div>
+            <div class="sub" style="margin:-6px 0 8px">新增、修改或刪除行程都會自動同步給另一半</div>
             <div id="upcoming" class="scroll" style="max-height:220px"></div>
           </div>
           <div class="card">
@@ -436,7 +415,6 @@ button, .item, .day, .trip-top, .plan { -webkit-user-select: none; user-select: 
       </div>
     </div>
 
-    <!-- 旅遊 -->
     <div id="tab-trips" class="tab">
       <div class="card">
         <div class="card-title"><span>✈️ 旅遊規劃（<span class="gl"></span>）</span><button class="mini on" onclick="openTripForm()">＋ 新行程</button></div>
@@ -445,7 +423,6 @@ button, .item, .day, .trip-top, .plan { -webkit-user-select: none; user-select: 
       </div>
     </div>
 
-    <!-- 記帳 -->
     <div id="tab-expenses" class="tab">
       <div class="card">
         <div class="card-title"><span>💰 記帳統計（<span class="gl"></span>）</span><button class="mini on" onclick="openExpenseForm()">＋ 記一筆</button></div>
@@ -474,13 +451,12 @@ button, .item, .day, .trip-top, .plan { -webkit-user-select: none; user-select: 
       </div>
     </div>
 
-    <!-- 生活（夫妻共用記事本） -->
     <div id="tab-life" class="tab">
       <div class="card">
         <div class="card-title"><span>💑 夫妻共用記事本</span><button class="mini on" onclick="openNoteForm()">＋ 寫記事</button></div>
         <div class="sync-bar">
           <div class="grow"><span class="sync-dot" id="sync-dot"></span><span id="sync-status">正在連線夫妻共用頻道…</span></div>
-          <button class="mini" onclick="syncNotesNow()">🔄 立即同步</button>
+          <button class="mini" onclick="syncAllNow()">🔄 立即同步</button>
         </div>
         <div class="stats" id="note-stats"></div>
         <div class="mood-bars" id="mood-bars"></div>
@@ -496,7 +472,6 @@ button, .item, .day, .trip-top, .plan { -webkit-user-select: none; user-select: 
       </div>
     </div>
 
-    <!-- 經期 -->
     <div id="tab-period" class="tab">
       <div class="card">
         <div class="card-title"><span>🌸 經期記錄</span><button class="mini on" onclick="openPeriodForm()">＋ 記錄經期</button></div>
@@ -524,12 +499,11 @@ button, .item, .day, .trip-top, .plan { -webkit-user-select: none; user-select: 
       </div>
     </div>
 
-    <!-- 設定 -->
     <div id="tab-settings" class="tab">
       <div class="card">
-        <div class="card-title">💑 夫妻記事本同步設定（免註冊）</div>
-        <div class="sub" style="margin:-6px 0 8px">只要你跟老婆填寫<strong>相同的專屬暗號</strong>，雙方在「生活記事本」新增、修改或刪除內容，就會自動雙向同步！</div>
-        <div class="set-row"><span>🔑 夫妻同步暗號</span><input class="inp" id="set-sync-room" placeholder="例：kevin-yuki-888"></div>
+        <div class="card-title">💑 夫妻全手帳同步設定（免註冊）</div>
+        <div class="sub" style="margin:-6px 0 8px">只要你跟老婆填寫<strong>相同的專屬暗號</strong>，「行事曆提醒／工作排程、旅遊行程、生活記事本」都會自動雙向同步！</div>
+        <div class="set-row"><span>🔑 夫妻同步暗號</span><input class="inp" id="set-sync-room" placeholder="例：kevin-yuki-love-note"></div>
         <div class="set-row"><span>☁️ 啟用自動同步</span><button class="switch" id="sw-sync" onclick="toggleSyncEnabled()"></button></div>
         <button class="btn-primary" style="margin-top:10px" onclick="saveSyncSettings()">儲存並立即同步</button>
       </div>
@@ -543,7 +517,7 @@ button, .item, .day, .trip-top, .plan { -webkit-user-select: none; user-select: 
       <div class="card">
         <div class="card-title">👥 成員（<span class="gl"></span>）</div>
         <div class="sub" style="margin:-6px 0 8px">用逗號分隔。名稱數量不變時，改名會自動同步到舊帳目。</div>
-        <input class="inp" id="set-members" placeholder="例：爸爸,媽媽,我">
+        <input class="inp" id="set-members" placeholder="例：Kevin,Yuki">
         <button class="btn-primary" style="margin-top:10px" onclick="saveMembers()">儲存成員</button>
       </div>
       <div class="card">
@@ -588,7 +562,6 @@ button, .item, .day, .trip-top, .plan { -webkit-user-select: none; user-select: 
 </div>
 
 <script>
-/* ================= 常數 ================= */
 const KEY = 'cinnamoroll_cloud_planner_v3';
 const OLD_KEYS = ['cinnamoroll_cloud_planner_v2', 'cinnamoroll_cloud_planner_v1'];
 const DEFAULT_MEMBERS = { family: ['Kevin', 'Yuki'], friends: [] };
@@ -598,22 +571,21 @@ const CATS = [
   { k: 'fun', n: '娛樂', e: '🎡', c: '#FFC847' }, { k: 'daily', n: '日用', e: '🧻', c: '#6FD1A5' },
   { k: 'health', n: '醫療', e: '💊', c: '#F2736E' }, { k: 'other', n: '其他', e: '✨', c: '#A0AEC0' }
 ];
-const EV_CATS = [{ v: 'remind', l: '📌 提醒' }, { v: 'birthday', l: '🎂 生日' }, { v: 'appt', l: '🩺 預約' }, { v: 'party', l: '🎉 活動' }, { v: 'work', l: '💼 工作' }];
+const EV_CATS = [
+  { v: 'work', l: '💼 工作' },
+  { v: 'remind', l: '📌 提醒' },
+  { v: 'birthday', l: '🎂 生日' },
+  { v: 'appt', l: '🩺 預約' },
+  { v: 'party', l: '🎉 活動' }
+];
 const REPEATS = [{ v: 'none', l: '不重複' }, { v: 'weekly', l: '每週' }, { v: 'monthly', l: '每月' }, { v: 'yearly', l: '每年' }];
 const MOODS = ['😊 開心', '🥰 幸福', '☁️ 平靜', '😴 累累', '🥺 難過', '😤 生氣'];
 const TRIP_ICONS = ['✈️', '🏖️', '⛰️', '🏯', '🎡', '🚗', '🍜', '⛩️', '🏕️', '🚢'];
 const PACK = ['護照／證件', '手機＋充電器', '行動電源', '換洗衣物', '盥洗用品', '常備藥品', '現金／信用卡', '網卡／eSIM', '雨具', '轉接插頭'];
 
-/* 台灣國定假日（全數放假並以紅色標註） */
 const SOLAR_HOL = {
-  '01-01': '元旦',
-  '02-28': '和平紀念',
-  '04-04': '兒童節',
-  '05-01': '勞動節',
-  '09-28': '教師節',
-  '10-10': '國慶日',
-  '10-25': '光復紀念',
-  '12-25': '行憲紀念'
+  '01-01': '元旦', '02-28': '和平紀念', '04-04': '兒童節', '05-01': '勞動節',
+  '09-28': '教師節', '10-10': '國慶日', '10-25': '光復紀念', '12-25': '行憲紀念'
 };
 const OFF_DAYS = new Set(['01-01', '02-28', '04-04', '05-01', '09-28', '10-10', '10-25', '12-25']);
 const LUNAR_FEST = { '1-1': '春節', '1-2': '初二', '1-3': '初三', '1-15': '元宵', '5-5': '端午', '7-7': '七夕', '7-15': '中元', '8-15': '中秋', '9-9': '重陽', '12-8': '臘八' };
@@ -621,7 +593,6 @@ const LUNAR_OFF_SET = new Set(['春節', '初二', '初三', '除夕', '小年�
 const TC = { 马: '馬', 龙: '龍', 鸡: '雞', 猪: '豬', 闰: '閏', 腊: '臘', 处: '處', 惊: '驚', 谷: '穀', 满: '滿', 种: '種' };
 const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
 
-/* ================= 工具 ================= */
 const tc = s => String(s || '').replace(/[马龙鸡猪闰腊处惊谷满种]/g, c => TC[c]);
 const pad = n => String(n).padStart(2, '0');
 const fmt = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -633,7 +604,6 @@ const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g,
 const money = n => Math.round(n).toLocaleString();
 const $ = id => document.getElementById(id);
 
-/* ================= 狀態 ================= */
 function defaultState() {
   const two = () => ({ family: [], friends: [] });
   return {
@@ -641,13 +611,14 @@ function defaultState() {
     sync: { enabled: true, room: 'kevin-yuki-love-note' },
     members: { family: [...DEFAULT_MEMBERS.family], friends: [...DEFAULT_MEMBERS.friends] },
     period: { records: [], cycle: 28, len: 5 }, budget: { family: 0, friends: 0 },
-    trips: two(), events: two(), expenses: two(), notes: two(), deletedNotes: []
+    trips: two(), events: two(), expenses: two(), notes: two(),
+    deletedNotes: [], deletedEvents: [], deletedTrips: []
   };
 }
 function migrate(old) {
   const s = defaultState();
   ['family'].forEach(g => {
-    s.trips[g] = (old.trips?.[g] || []).map(t => ({ id: String(t.id), icon: '✈️', title: t.title, start: t.date, end: t.date, time: t.time || '', place: t.note || '', note: '', budget: 0, checklist: [], plan: [] }));
+    s.trips[g] = (old.trips?.[g] || []).map(t => ({ id: String(t.id), icon: '✈️', title: t.title, start: t.date, end: t.date, time: t.time || '', place: t.note || '', note: '', budget: 0, checklist: [], plan: [], updatedAt: t.updatedAt || Date.now() }));
     s.expenses[g] = (old.expenses?.[g] || []).map(e => ({ id: String(e.id), title: e.title, amount: e.amount, payer: e.payer, participants: e.splitMode === 'all' ? [...s.members[g]] : [e.payer], cat: 'other', date: fmt(new Date(Number(e.id) || Date.now())), tripId: '', note: '' }));
     s.notes[g] = (old.lifeNotes?.[g] || []).map(n => ({ ...n, id: String(n.id), updatedAt: n.updatedAt || Date.now() }));
   });
@@ -661,6 +632,10 @@ function normalize(o) {
   ['members', 'budget'].forEach(k => s[k] = { ...d[k], ...(o[k] || {}) });
   ['trips', 'events', 'expenses', 'notes'].forEach(k => s[k] = { family: [], friends: [], ...(o[k] || {}) });
   s.deletedNotes = Array.isArray(o.deletedNotes) ? o.deletedNotes.slice(-200) : [];
+  s.deletedEvents = Array.isArray(o.deletedEvents) ? o.deletedEvents.slice(-200) : [];
+  s.deletedTrips = Array.isArray(o.deletedTrips) ? o.deletedTrips.slice(-200) : [];
+  s.events.family = (s.events.family || []).map(e => ({ ...e, updatedAt: e.updatedAt || Date.now() }));
+  s.trips.family = (s.trips.family || []).map(t => ({ ...t, updatedAt: t.updatedAt || Date.now() }));
   s.group = 'family';
   ['trips', 'events', 'expenses', 'notes'].forEach(k => s[k].friends = []);
   s.members.friends = []; s.budget.friends = 0;
@@ -686,52 +661,74 @@ function saveState(skipSync) {
   _pcache = null;
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
   catch (e) { toast('⚠️ 儲存失敗，瀏覽器空間可能已滿，請匯出備份'); }
-  if (!skipSync) scheduleNoteSync();
+  if (!skipSync) scheduleAllSync();
 }
 const arr = k => state[k][state.group];
 const members = () => state.members[state.group];
 function persist(skipSync) { saveState(skipSync); renderAll(); }
 
-/* ================= 夫妻共用記事本即時雙向同步（免註冊） ================= */
+/* ================= 夫妻全手帳（記事＋行事曆提醒＋旅遊行程）雙向同步 ================= */
 let mqttClient = null;
 let mqttConnected = false;
 let _syncTimer = null;
-let _lastPushedHash = '';
 
 function setSyncStatus(text, mode) {
-  const st = $('sync-status'), dot = $('sync-dot');
-  if (st) st.textContent = text;
-  if (dot) {
-    dot.className = 'sync-dot' + (mode === 'ok' ? ' ok' : mode === 'busy' ? ' busy' : '');
-  }
+  ['sync-status', 'cal-sync-status'].forEach(id => { const el = $(id); if (el) el.textContent = text; });
+  ['sync-dot', 'cal-sync-dot'].forEach(id => {
+    const dot = $(id);
+    if (dot) dot.className = 'sync-dot' + (mode === 'ok' ? ' ok' : mode === 'busy' ? ' busy' : '');
+  });
 }
 
-function noteTopic() {
+function syncTopic() {
   const room = (state.sync.room || 'kevin-yuki-love-note').trim().replace(/[^a-zA-Z0-9_-]/g, '_');
-  return `cinnamoroll_couple_notebook_v1/${room}/notes`;
+  return `cinnamoroll_couple_planner_v2/${room}/all`;
 }
 
-function mergeNotes(remoteNotes, remoteDeleted) {
-  const delSet = new Set([...(state.deletedNotes || []), ...(Array.isArray(remoteDeleted) ? remoteDeleted : [])]);
-  state.deletedNotes = [...delSet].slice(-200);
+function mergeListById(localList, remoteList, delList, sortFn) {
+  const delSet = new Set([...(delList || []), ...(Array.isArray(remoteList?._deleted) ? remoteList._deleted : [])]);
   const map = new Map();
-  (state.notes.family || []).forEach(n => {
-    if (!delSet.has(n.id)) map.set(n.id, n);
+  (localList || []).forEach(item => {
+    if (item && item.id && !delSet.has(item.id)) map.set(item.id, item);
   });
   let changed = false;
-  (Array.isArray(remoteNotes) ? remoteNotes : []).forEach(rn => {
-    if (!rn || !rn.id || delSet.has(rn.id)) return;
-    const local = map.get(rn.id);
-    if (!local || (Number(rn.updatedAt) || 0) > (Number(local.updatedAt) || 0)) {
-      map.set(rn.id, rn);
+  (Array.isArray(remoteList) ? remoteList : []).forEach(rItem => {
+    if (!rItem || !rItem.id || delSet.has(rItem.id)) return;
+    const local = map.get(rItem.id);
+    if (!local || (Number(rItem.updatedAt) || 0) > (Number(local.updatedAt) || 0)) {
+      map.set(rItem.id, rItem);
       changed = true;
     }
   });
-  const beforeLen = (state.notes.family || []).length;
-  const merged = [...map.values()].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.updatedAt || 0) - (a.updatedAt || 0));
+  const beforeLen = (localList || []).length;
+  const merged = [...map.values()];
+  if (sortFn) merged.sort(sortFn);
   if (merged.length !== beforeLen) changed = true;
-  state.notes.family = merged;
-  return changed;
+  return { merged, changed, delSet };
+}
+
+function mergeRemotePayload(payload) {
+  let anyChanged = false;
+
+  const noteDel = [...new Set([...(state.deletedNotes || []), ...(Array.isArray(payload.deletedNotes) ? payload.deletedNotes : [])])].slice(-200);
+  state.deletedNotes = noteDel;
+  const nRes = mergeListById(state.notes.family, payload.notes, noteDel, (a, b) => (b.date || '').localeCompare(a.date || '') || (b.updatedAt || 0) - (a.updatedAt || 0));
+  state.notes.family = nRes.merged;
+  if (nRes.changed) anyChanged = true;
+
+  const evDel = [...new Set([...(state.deletedEvents || []), ...(Array.isArray(payload.deletedEvents) ? payload.deletedEvents : [])])].slice(-200);
+  state.deletedEvents = evDel;
+  const eRes = mergeListById(state.events.family, payload.events, evDel, (a, b) => (a.date || '').localeCompare(b.date || '') || (a.time || '').localeCompare(b.time || ''));
+  state.events.family = eRes.merged;
+  if (eRes.changed) anyChanged = true;
+
+  const trDel = [...new Set([...(state.deletedTrips || []), ...(Array.isArray(payload.deletedTrips) ? payload.deletedTrips : [])])].slice(-200);
+  state.deletedTrips = trDel;
+  const tRes = mergeListById(state.trips.family, payload.trips, trDel, (a, b) => (a.start || '').localeCompare(b.start || ''));
+  state.trips.family = tRes.merged;
+  if (tRes.changed) anyChanged = true;
+
+  return anyChanged;
 }
 
 function initCoupleSync() {
@@ -760,27 +757,27 @@ function initCoupleSync() {
 
   client.on('connect', () => {
     mqttConnected = true;
-    setSyncStatus(`已連線共用頻道（暗號：${state.sync.room}）`, 'ok');
-    client.subscribe(noteTopic(), { qos: 1 }, () => {
+    setSyncStatus(`全行事曆＆記事已連線（暗號：${state.sync.room}）`, 'ok');
+    client.subscribe(syncTopic(), { qos: 1 }, () => {
       setTimeout(() => {
-        if ((state.notes.family || []).length > 0 && !_lastPushedHash) {
-          pushNotesNow(true);
+        if (((state.notes.family || []).length > 0 || (state.events.family || []).length > 0 || (state.trips.family || []).length > 0)) {
+          pushAllNow(true);
         }
       }, 1500);
     });
   });
 
   client.on('message', (topic, message) => {
-    if (topic !== noteTopic()) return;
+    if (topic !== syncTopic()) return;
     try {
       const payload = JSON.parse(message.toString());
       if (payload.sender === clientId) return;
-      const changed = mergeNotes(payload.notes, payload.deletedNotes);
+      const changed = mergeRemotePayload(payload);
       if (changed) {
         saveState(true);
         renderAll();
-        setSyncStatus(`已收到另一半更新（${new Date().toTimeString().slice(0, 5)}）`, 'ok');
-        toast('💌 收到另一半更新的記事本！');
+        setSyncStatus(`已同步另一半最新行程／記事（${new Date().toTimeString().slice(0, 5)}）`, 'ok');
+        toast('💌 收到另一半更新的行事曆／記事！');
       } else {
         setSyncStatus(`已與另一半保持最新同步`, 'ok');
       }
@@ -792,13 +789,13 @@ function initCoupleSync() {
   client.on('error', () => { mqttConnected = false; setSyncStatus('同步連線異常，資料已安全存於本機', ''); });
 }
 
-function scheduleNoteSync() {
+function scheduleAllSync() {
   if (!state.sync || !state.sync.enabled) return;
   clearTimeout(_syncTimer);
-  _syncTimer = setTimeout(() => pushNotesNow(true), 600);
+  _syncTimer = setTimeout(() => pushAllNow(true), 600);
 }
 
-function pushNotesNow(silent) {
+function pushAllNow(silent) {
   if (!state.sync || !state.sync.enabled) {
     if (!silent) toast('請先在「設定」開啟夫妻同步');
     return;
@@ -812,22 +809,24 @@ function pushNotesNow(silent) {
     sender: mqttClient.options.clientId,
     updatedAt: Date.now(),
     notes: state.notes.family || [],
-    deletedNotes: state.deletedNotes || []
+    events: state.events.family || [],
+    trips: state.trips.family || [],
+    deletedNotes: state.deletedNotes || [],
+    deletedEvents: state.deletedEvents || [],
+    deletedTrips: state.deletedTrips || []
   };
-  const body = JSON.stringify(payloadObj);
-  _lastPushedHash = body;
-  mqttClient.publish(noteTopic(), body, { qos: 1, retain: true }, err => {
+  mqttClient.publish(syncTopic(), JSON.stringify(payloadObj), { qos: 1, retain: true }, err => {
     if (!err) {
       setSyncStatus(`已同步給另一半（${new Date().toTimeString().slice(0, 5)}）`, 'ok');
-      if (!silent) toast('☁️ 已將最新記事同步給另一半！');
+      if (!silent) toast('☁️ 已將最新行事曆與記事同步給另一半！');
     } else if (!silent) {
       toast('⚠️ 同步失敗，請稍後再試');
     }
   });
 }
 
-function syncNotesNow() {
-  pushNotesNow(false);
+function syncAllNow() {
+  pushAllNow(false);
 }
 
 /* ================= 農曆／節日／國定假日 ================= */
@@ -867,7 +866,6 @@ function lunarOfRaw(y, m, d) {
   } catch (e) { return { sub: hol, fest: !!hol, off, isHol: off, full: '', labels: hol ? [hol] : [] }; }
 }
 
-/* ================= 資料查詢 ================= */
 function occursOn(ev, ds) {
   if (ds < ev.date) return false;
   switch (ev.repeat) {
@@ -890,7 +888,6 @@ const catOf = k => CATS.find(c => c.k === k) || CATS[CATS.length - 1];
 const tripSpent = id => arr('expenses').filter(e => e.tripId === id).reduce((s, e) => s + twd(e), 0);
 const evCatLabel = v => (EV_CATS.find(c => c.v === v) || EV_CATS[0]).l;
 
-/* ================= ICS 行事曆匯出（手機系統鬧鈴提醒） ================= */
 const icsEsc = s => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
 function buildVEvent(item) {
   const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
@@ -955,7 +952,6 @@ function exportAllICS() {
   downloadICS(`大耳狗手帳.ics`, vevs);
 }
 
-/* ================= 導覽 ================= */
 function applyTheme() {
   document.documentElement.dataset.theme = state.dark ? 'dark' : 'light';
   document.querySelectorAll('.gl').forEach(el => el.textContent = '家人專屬');
@@ -986,15 +982,14 @@ function onFab() {
 function openQuickAdd(ds) {
   showSheet(`＋ 新增（${ds}）`, `
     <div class="grid2">
+      <button class="btn-ghost" onclick="closeSheet();openEventForm(null,'${ds}')">📌 提醒／工作排程</button>
       <button class="btn-ghost" onclick="closeSheet();openTripForm(null,'${ds}')">✈️ 旅遊行程</button>
-      <button class="btn-ghost" onclick="closeSheet();openEventForm(null,'${ds}')">📌 提醒／事件</button>
       <button class="btn-ghost" onclick="closeSheet();openNoteForm(null,'${ds}')">📝 共用記事</button>
       <button class="btn-ghost" onclick="closeSheet();openExpenseForm(null,'${ds}')">💰 記一筆帳</button>
       <button class="btn-ghost" onclick="closeSheet();openPeriodForm(null,'${ds}')">🌸 經期紀錄</button>
     </div>`);
 }
 
-/* ================= Sheet / Toast / 表單 ================= */
 let sheet = { fields: [], save: null, del: null };
 function showSheet(title, html) {
   $('sheet-title').textContent = title; $('sheet-body').innerHTML = html;
@@ -1021,7 +1016,7 @@ function openForm(o) {
   sheet = o;
   const html = `<div class="frow">${o.fields.map(f => fieldHtml(f, (o.values || {})[f.key])).join('')}</div>
     ${o.extraHtml || ''}
-    <div class="sheet-actions">${o.del ? '<button class="btn-danger" onclick="deleteSheet()">🗑</button>' : ''}<button class="btn-primary" onclick="submitSheet()">☁️ 儲存</button></div>`;
+    <div class="sheet-actions">${o.del ? '<button class="btn-danger" onclick="deleteSheet()">🗑</button>' : ''}<button class="btn-primary" onclick="submitSheet()">☁️ 儲存並同步</button></div>`;
   showSheet(o.title, html);
 }
 function collect(fields) {
@@ -1049,14 +1044,13 @@ function deleteSheet() {
   sheet.del(); closeSheet(); toast('已刪除');
 }
 
-/* ================= 表單：行程 / 提醒 / 共用記事本 / 記帳 ================= */
 function openTripForm(id, date) {
   const t = id ? arr('trips').find(x => x.id === id) : null;
   openForm({
     title: t ? '編輯旅遊行程' : '新增旅遊行程',
     fields: [
       { key: 'icon', label: '圖示', type: 'chips', options: TRIP_ICONS.map(i => ({ v: i, l: i })) },
-      { key: 'title', label: '行程名稱', ph: '例：沖繩親子4日遊', req: true },
+      { key: 'title', label: '行程名稱', ph: '例：沖繩4日遊', req: true },
       { key: 'start', label: '出發日', type: 'date', half: true, req: true },
       { key: 'end', label: '回程日', type: 'date', half: true, req: true },
       { key: 'place', label: '地點／集合', ph: '例：桃園機場第二航廈' },
@@ -1069,18 +1063,24 @@ function openTripForm(id, date) {
     save: v => {
       if (v.end < v.start) return '回程日不能早於出發日';
       v.budget = isNaN(Number(v.budget)) ? 0 : Number(v.budget);
+      v.updatedAt = Date.now();
       if (t) Object.assign(t, v); else arr('trips').unshift({ id: uid(), checklist: [], plan: [], ...v });
-      persist(true);
+      persist(false);
     },
-    del: t ? () => { state.trips[state.group] = arr('trips').filter(x => x.id !== id); arr('expenses').forEach(e => { if (e.tripId === id) e.tripId = ''; }); persist(true); } : null
+    del: t ? () => {
+      state.deletedTrips = [...new Set([...(state.deletedTrips || []), id])].slice(-200);
+      state.trips[state.group] = arr('trips').filter(x => x.id !== id);
+      arr('expenses').forEach(e => { if (e.tripId === id) e.tripId = ''; });
+      persist(false);
+    } : null
   });
 }
 function openEventForm(id, date) {
   const e = id ? arr('events').find(x => x.id === id) : null;
   openForm({
-    title: e ? '編輯提醒' : '新增提醒／事件',
+    title: e ? '編輯行事曆項目' : '新增行事曆項目（工作／生活／提醒）',
     fields: [
-      { key: 'title', label: '標題', ph: '例：媽媽生日、牙醫回診', req: true },
+      { key: 'title', label: '標題', ph: '例：值班／面試／牙醫回診／ anniversary', req: true },
       { key: 'cat', label: '類型', type: 'chips', options: EV_CATS },
       { key: 'date', label: '日期', type: 'date', half: true, req: true },
       { key: 'time', label: '時間', type: 'time', half: true },
@@ -1088,10 +1088,18 @@ function openEventForm(id, date) {
       { key: 'lead', label: '提前提醒', type: 'select', options: [{ v: '1', l: '前一天（含當天）' }, { v: '0', l: '僅當天' }, { v: '2', l: '前 2 天' }, { v: '3', l: '前 3 天' }, { v: '7', l: '前 7 天' }] },
       { key: 'note', label: '備註', type: 'textarea' }
     ],
-    values: e ? { ...e } : { cat: 'remind', date: date || ui.sel, repeat: 'none', lead: '1' },
+    values: e ? { ...e } : { cat: 'work', date: date || ui.sel, repeat: 'none', lead: '1' },
     extraHtml: e ? `<button type="button" class="btn-ghost" style="margin-top:12px" onclick="exportEventICS('${e.id}')">📅 加入手機日曆（含重複與提前鬧鈴）</button>` : dayExistingHtml(date || ui.sel),
-    save: v => { if (e) Object.assign(e, v); else arr('events').unshift({ id: uid(), ...v }); persist(true); },
-    del: e ? () => { state.events[state.group] = arr('events').filter(x => x.id !== id); persist(true); } : null
+    save: v => {
+      v.updatedAt = Date.now();
+      if (e) Object.assign(e, v); else arr('events').unshift({ id: uid(), ...v });
+      persist(false);
+    },
+    del: e ? () => {
+      state.deletedEvents = [...new Set([...(state.deletedEvents || []), id])].slice(-200);
+      state.events[state.group] = arr('events').filter(x => x.id !== id);
+      persist(false);
+    } : null
   });
   if (!e) setTimeout(() => { const t = $('f_title'); t && t.focus(); }, 340);
 }
@@ -1161,12 +1169,20 @@ function openPlanForm(tid, pid, day) {
       { key: 'text', label: '內容', ph: '例：美麗海水族館', req: true }
     ],
     values: p ? { ...p } : { day: day || 1 },
-    save: v => { v.day = Number(v.day); if (p) Object.assign(p, v); else t.plan.push({ id: uid(), ...v }); persist(true); },
-    del: p ? () => { t.plan = t.plan.filter(x => x.id !== pid); persist(true); } : null
+    save: v => {
+      v.day = Number(v.day);
+      t.updatedAt = Date.now();
+      if (p) Object.assign(p, v); else t.plan.push({ id: uid(), ...v });
+      persist(false);
+    },
+    del: p ? () => {
+      t.updatedAt = Date.now();
+      t.plan = t.plan.filter(x => x.id !== pid);
+      persist(false);
+    } : null
   });
 }
 
-/* ================= 日曆 ================= */
 function changeMonth(d) {
   ui.m += d;
   if (ui.m < 0) { ui.m = 11; ui.y--; } else if (ui.m > 11) { ui.m = 0; ui.y++; }
@@ -1179,7 +1195,7 @@ function dayTap(ds) { selectDay(ds); openEventForm(null, ds); }
 function dayExistingHtml(ds) {
   const evs = dayInfo(ds).events;
   if (!evs.length) return '';
-  return `<div class="sub-title"><span>這天已有的提醒（點一下編輯）</span></div>` + evs.map(e => `<div class="item event" onclick="openEventForm('${e.id}')"><div class="grow"><b>${esc(e.title)}</b><div class="sub">${e.time ? '⏰ ' + esc(e.time) + ' ・ ' : ''}${esc(evCatLabel(e.cat))}</div></div></div>`).join('');
+  return `<div class="sub-title"><span>這天已有的行程／提醒（點一下編輯）</span></div>` + evs.map(e => `<div class="item event" onclick="openEventForm('${e.id}')"><div class="grow"><b>${esc(e.title)}</b><div class="sub">${e.time ? '⏰ ' + esc(e.time) + ' ・ ' : ''}${esc(evCatLabel(e.cat))}</div></div></div>`).join('');
 }
 function goDate(ds) { closeSheet(); switchTab('calendar'); selectDay(ds); }
 
@@ -1203,7 +1219,7 @@ function renderCalendar() {
     const isRedDay = lu.off || lu.isHol || wd === 0;
     const dots = [pi.rec && 'period', !pi.rec && pi.pred && 'pred', pi.fert && 'fert', info.trips.length && 'trip', info.events.length && 'event', info.notes.length && 'note', info.exps.length && 'exp'].filter(Boolean);
     const pmk = pi.rec ? `🌸經期第${pi.n}天` : pi.pred ? '🌸預測經期' : pi.ovul ? '🌼排卵日' : '';
-    const pills = [...(pmk ? [{ c: 'period', t: pmk }] : []), ...info.trips.map(t => ({ c: 'trip', t: (t.icon || '✈️') + t.title })), ...info.events.map(e => ({ c: 'event', t: e.title }))];
+    const pills = [...(pmk ? [{ c: 'period', t: pmk }] : []), ...info.trips.map(t => ({ c: 'trip', t: (t.icon || '✈️') + t.title })), ...info.events.map(e => ({ c: 'event', t: (e.time ? e.time + ' ' : '') + e.title }))];
     const label = pills.slice(0, 2).map(x => `<em class="pill ${x.c}">${esc(x.t)}</em>`).join('') + (pills.length > 2 ? `<em class="pill more">+${pills.length - 2}</em>` : '');
     html += `<div class="day ${ds === today ? 'today' : ''} ${lu.isHol ? 'holiday' : ''} ${info.trips.length ? 'trip' : ''} ${pi.rec ? 'period' : pi.pred ? 'pred' : ''} ${ds === ui.sel ? 'sel' : ''}" onclick="dayTap('${ds}')">
       <span class="pmark">${pi.rec || pi.pred ? '🌸' : pi.ovul ? '🌼' : ''}</span>
@@ -1225,7 +1241,7 @@ function renderDayDetail() {
   $('sel-count').textContent = `共 ${total} 筆`;
   let h = `<div style="font-size:14px;line-height:1.7"><b>${esc(lu.full || '')}</b>${lu.labels.length ? ` <span class="badge pink" style="color:var(--danger);font-weight:900">${lu.isHol ? '🎌 國定假日・' : ''}${esc(lu.labels.join('、'))}</span>` : ''}</div>`;
   h += `<div class="row" style="margin:10px 0;flex-wrap:wrap">
-    <button class="mini" onclick="openTripForm(null,'${ui.sel}')">✈️ 行程</button><button class="mini" onclick="openEventForm(null,'${ui.sel}')">📌 提醒</button>
+    <button class="mini" onclick="openEventForm(null,'${ui.sel}')">📌 工作／提醒</button><button class="mini" onclick="openTripForm(null,'${ui.sel}')">✈️ 行程</button>
     <button class="mini" onclick="openNoteForm(null,'${ui.sel}')">📝 共用記事</button><button class="mini" onclick="openExpenseForm(null,'${ui.sel}')">💰 記帳</button><button class="mini" onclick="openPeriodForm(null,'${ui.sel}')">🌸 經期</button></div>`;
   const phh = periodDetailHtml(ui.sel); h += phh;
   if (!total && !phh) h += `<div class="empty">這天還沒有任何安排喔 ☁️</div>`;
@@ -1254,11 +1270,11 @@ function renderUpcoming() {
   $('upcoming').innerHTML = list.length ? list.map(x => {
     const when = x.i === 0 ? '今天' : x.i === 1 ? '明天' : `${x.i} 天後`;
     const title = x.type === 'period' ? '🌸 預測經期開始' : x.type === 'trip' ? `${x.t.icon || '✈️'} ${x.t.title}` : x.e.title;
-    return `<div class="item ${x.type}" onclick="goDate('${x.ds}')"><div class="grow"><b>${esc(title)}</b><div class="sub">${x.ds.slice(5)} 週${WEEK[parseD(x.ds).getDay()]}${x.type === 'event' && x.e.time ? ' ・ ' + esc(x.e.time) : ''}</div></div><span class="badge ${x.i <= 1 ? 'pink' : 'blue'}">${when}</span></div>`;
+    const tag = x.type === 'event' ? ` ・ ${evCatLabel(x.e.cat)}` : '';
+    return `<div class="item ${x.type}" onclick="goDate('${x.ds}')"><div class="grow"><b>${esc(title)}</b><div class="sub">${x.ds.slice(5)} 週${WEEK[parseD(x.ds).getDay()]}${x.type === 'event' && x.e.time ? ' ・ ' + esc(x.e.time) : ''}${esc(tag)}</div></div><span class="badge ${x.i <= 1 ? 'pink' : 'blue'}">${when}</span></div>`;
   }).join('') : `<div class="empty">未來 30 天沒有提醒，點日曆上的日期新增吧 ☁️</div>`;
 }
 
-/* ================= 旅遊 ================= */
 function tripStatus(t) {
   const today = fmt(new Date());
   if (today < t.start) return { txt: `倒數 ${diffDays(today, t.start)} 天`, cls: 'blue' };
@@ -1314,14 +1330,14 @@ function renderTrips() {
 }
 function addCheck(tid) {
   const t = arr('trips').find(x => x.id === tid), inp = $('ck-' + tid), v = inp.value.trim();
-  if (!v) return; t.checklist.push({ id: uid(), text: v, done: false }); persist(true); setTimeout(() => { const i = $('ck-' + tid); i && i.focus(); }, 0);
+  if (!v) return; t.checklist.push({ id: uid(), text: v, done: false }); t.updatedAt = Date.now(); persist(false); setTimeout(() => { const i = $('ck-' + tid); i && i.focus(); }, 0);
 }
-function toggleCheck(tid, cid) { const c = arr('trips').find(x => x.id === tid).checklist.find(x => x.id === cid); c.done = !c.done; persist(true); }
-function delCheck(tid, cid) { const t = arr('trips').find(x => x.id === tid); t.checklist = t.checklist.filter(x => x.id !== cid); persist(true); }
+function toggleCheck(tid, cid) { const t = arr('trips').find(x => x.id === tid), c = t.checklist.find(x => x.id === cid); c.done = !c.done; t.updatedAt = Date.now(); persist(false); }
+function delCheck(tid, cid) { const t = arr('trips').find(x => x.id === tid); t.checklist = t.checklist.filter(x => x.id !== cid); t.updatedAt = Date.now(); persist(false); }
 function addPack(tid) {
   const t = arr('trips').find(x => x.id === tid), have = new Set(t.checklist.map(c => c.text));
   PACK.forEach(p => { if (!have.has(p)) t.checklist.push({ id: uid(), text: p, done: false }); });
-  persist(true); toast('已加入常用清單');
+  t.updatedAt = Date.now(); persist(false); toast('已加入常用清單');
 }
 function tripText(t) {
   const days = diffDays(t.start, t.end) + 1; let s = `${t.icon || '✈️'} ${t.title}\n📅 ${t.start} ~ ${t.end}（${days}天）${t.place ? '\n📍 ' + t.place : ''}\n`;
@@ -1337,7 +1353,6 @@ function copyText(str) {
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(str).then(() => toast('📋 已複製'), fallback); else fallback();
 }
 
-/* ================= 記帳 ================= */
 function setExpMonth(m) { ui.expMonth = m; renderExpenses(); }
 function shiftExpMonth(d) {
   let [y, m] = (ui.expMonth === 'all' ? fmt(new Date()).slice(0, 7) : ui.expMonth).split('-').map(Number);
@@ -1410,7 +1425,6 @@ function renderSettle(list) {
 }
 function copySettle() { copyText(lastSettleText); }
 
-/* ================= 生活（夫妻共用記事本） ================= */
 function renderNotes() {
   const notes = arr('notes'), set = new Set(notes.map(n => n.date));
   let streak = 0, d = fmt(new Date()); if (!set.has(d)) d = addDays(d, -1);
@@ -1432,7 +1446,6 @@ function renderNoteList() {
   $('note-list').innerHTML = list.length ? list.map(n => `<div class="item note" style="display:block" onclick="openNoteForm('${n.id}')"><div class="row between"><div class="grow"><b>${esc(n.title)}</b><div class="sub">📅 ${esc(n.date)} ・ 🏷️ ${esc(n.tag)}${n.author ? ' ・ ✍️ ' + esc(n.author) : ''}</div></div><span class="badge">${esc(n.mood)}</span></div>${n.content ? `<div class="note-body">${esc(n.content)}</div>` : ''}</div>`).join('') : `<div class="empty">沒有符合的紀錄 ☁️</div>`;
 }
 
-/* ================= 搜尋 ================= */
 function openSearch() {
   showSheet('🔍 全站搜尋', `<input class="search-input" id="gs" placeholder="搜尋行程、提醒、共用記事、帳目…" oninput="runSearch(this.value)"><div id="gs-res" style="margin-top:12px"></div>`);
   setTimeout(() => $('gs') && $('gs').focus(), 320);
@@ -1448,7 +1461,6 @@ function runSearch(q) {
   out.innerHTML = r.length ? r.slice(0, 40).join('') : `<div class="empty">找不到符合的項目</div>`;
 }
 
-/* ================= 設定／資料 ================= */
 function renderSettings() {
   updateNotifyBtn();
   if ($('set-sync-room')) $('set-sync-room').value = (state.sync && state.sync.room) || 'kevin-yuki-love-note';
@@ -1456,7 +1468,7 @@ function renderSettings() {
   $('set-members').value = members().join(',');
   $('set-budget').value = state.budget[state.group] || '';
   let size = 0; try { size = (localStorage.getItem(KEY) || '').length; } catch (e) { }
-  $('storage-info').textContent = `資料已儲存在本機（約 ${(size / 1024).toFixed(1)} KB），生活記事本已啟用夫妻雲端同步。建議定期「匯出備份」。`;
+  $('storage-info').textContent = `資料已儲存在本機（約 ${(size / 1024).toFixed(1)} KB），已啟用夫妻行事曆、旅遊與記事本雲端同步。建議定期「匯出備份」。`;
 }
 function toggleSyncEnabled() {
   state.sync = state.sync || { enabled: true, room: 'kevin-yuki-love-note' };
@@ -1464,7 +1476,7 @@ function toggleSyncEnabled() {
   saveState(true);
   applyTheme();
   initCoupleSync();
-  toast(state.sync.enabled ? '☁️ 已開啟夫妻記事本同步' : '已關閉雲端同步');
+  toast(state.sync.enabled ? '☁️ 已開啟夫妻全手帳同步' : '已關閉雲端同步');
 }
 function saveSyncSettings() {
   const room = ($('set-sync-room').value || '').trim();
@@ -1473,7 +1485,7 @@ function saveSyncSettings() {
   saveState(true);
   applyTheme();
   initCoupleSync();
-  setTimeout(() => pushNotesNow(false), 1200);
+  setTimeout(() => pushAllNow(false), 1200);
 }
 function saveMembers() {
   const list = $('set-members').value.split(/[,，、\n]/).map(s => s.trim()).filter(Boolean);
@@ -1524,7 +1536,6 @@ function clearAll() {
   state = defaultState(); persist(true); applyTheme(); toast('已清除');
 }
 
-/* ================= 經期 ================= */
 const FLOWS = ['少量', '普通', '大量'];
 const SYMPTOMS = ['腹痛', '頭痛', '腰痠', '脹氣', '情緒起伏', '疲倦', '長痘', '食慾變化'];
 function normPeriod(p) {
@@ -1642,7 +1653,6 @@ function savePeriodSettings() {
   state.period.cycle = c; state.period.len = l; persist(true); toast('☁️ 已儲存');
 }
 
-/* ================= 提醒彈窗 ================= */
 function collectReminders() {
   const today = fmt(new Date()), out = [], pstarts = periodPredStarts();
   for (let i = 0; i <= 7; i++) {
@@ -1709,7 +1719,6 @@ function updateNotifyBtn() {
   b.textContent = ok ? '已開啟 ✓' : '開啟'; b.classList.toggle('on', ok);
 }
 
-/* ================= 動畫標題 ================= */
 function buildTitle() {
   const el = $('anim-title'); if (!el) return;
   let i = 0;
@@ -1717,7 +1726,6 @@ function buildTitle() {
     `<span class="tw ${c}">` + [...w].map(ch => `<span class="tl" style="--i:${i++}">${ch}</span>`).join('') + `</span>`).join('');
 }
 
-/* ================= 初始化 ================= */
 function renderTab(t) {
   ({ calendar: renderCalendar, trips: renderTrips, expenses: renderExpenses, life: renderNotes, period: renderPeriod, settings: renderSettings })[t]();
 }
