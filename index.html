@@ -375,13 +375,13 @@
     <h1 class="anim-title" id="anim-title" aria-label="Kevin and Yuki 專屬" onclick="buildTitle();toast('Kevin ♥ Yuki 💙💗')"></h1>
     <div class="badge-title"><span>☁️</span><span>專屬・大耳狗雲朵手帳</span><span>☁️</span></div>
     <div class="today-line" id="today-line"></div>
+    <div id="app-ver" style="font-size:11px;font-weight:700;margin-top:4px;opacity:.75">版本 1206-6</div>
   </div>
 
   <div class="content">
     <div id="tab-calendar" class="tab on">
       <div class="sync-bar">
         <div class="grow"><span class="sync-dot" id="cal-sync-dot"></span><span id="cal-sync-status">全行事曆夫妻同步準備中…</span></div>
-        <button class="mini" onclick="syncAllNow()">🔄 立即同步</button>
       </div>
       <div class="cal-layout">
         <div>
@@ -456,7 +456,6 @@
         <div class="card-title"><span>💑 夫妻共用記事本</span><button class="mini on" onclick="openNoteForm()">＋ 寫記事</button></div>
         <div class="sync-bar">
           <div class="grow"><span class="sync-dot" id="sync-dot"></span><span id="sync-status">正在連線夫妻共用頻道…</span></div>
-          <button class="mini" onclick="syncAllNow()">🔄 立即同步</button>
         </div>
         <div class="stats" id="note-stats"></div>
         <div class="mood-bars" id="mood-bars"></div>
@@ -505,7 +504,7 @@
         <div class="sub" style="margin:-6px 0 8px">只要你跟老婆填寫<strong>相同的專屬暗號</strong>，「行事曆提醒／工作排程、旅遊行程、生活記事本」都會自動雙向同步！</div>
         <div class="set-row"><span>🔑 夫妻同步暗號</span><input class="inp" id="set-sync-room" placeholder="例：kevin-yuki-love-note"></div>
         <div class="set-row"><span>☁️ 啟用自動同步</span><button class="switch" id="sw-sync" onclick="toggleSyncEnabled()"></button></div>
-        <button class="btn-primary" style="margin-top:10px" onclick="saveSyncSettings()">儲存並立即同步</button>
+        <button class="btn-primary" style="margin-top:10px" onclick="saveSyncSettings()">儲存暗號</button>
       </div>
       <div class="card">
         <div class="card-title">🎨 外觀與安裝</div>
@@ -519,12 +518,6 @@
         <div class="sub" style="margin:-6px 0 8px">用逗號分隔。名稱數量不變時，改名會自動同步到舊帳目。</div>
         <input class="inp" id="set-members" placeholder="例：Kevin,Yuki">
         <button class="btn-primary" style="margin-top:10px" onclick="saveMembers()">儲存成員</button>
-      </div>
-      <div class="card">
-        <div class="card-title">🎯 每月預算</div>
-        <div class="sub" style="margin:-6px 0 8px">設定每月支出上限（台幣），方便在記帳頁追蹤預算進度。</div>
-        <div class="set-row"><span>🎯 每月預算（<span class="gl"></span>，台幣）</span><input class="inp" id="set-budget" type="number" inputmode="decimal" placeholder="0＝不設定"></div>
-        <button class="btn-primary" style="margin-top:10px" onclick="saveBudget()">儲存預算</button>
       </div>
       <div class="card">
         <div class="card-title">💾 資料與手機日曆同步</div>
@@ -1016,7 +1009,7 @@ function openForm(o) {
   sheet = o;
   const html = `<div class="frow">${o.fields.map(f => fieldHtml(f, (o.values || {})[f.key])).join('')}</div>
     ${o.extraHtml || ''}
-    <div class="sheet-actions">${o.del ? '<button class="btn-danger" onclick="deleteSheet()">🗑</button>' : ''}<button class="btn-primary" onclick="submitSheet()">☁️ 儲存並同步</button></div>`;
+    <div class="sheet-actions">${o.del ? '<button class="btn-danger" onclick="deleteSheet()">🗑</button>' : ''}<button class="btn-primary" onclick="submitSheet()">✓ 完成</button></div>`;
   showSheet(o.title, html);
 }
 function collect(fields) {
@@ -1383,11 +1376,7 @@ function renderExpenses() {
   const dates = new Set(list.map(e => e.date));
   const byCat = CATS.map(c => ({ k: c.k, n: c.n, e: c.e, c: c.c, v: list.filter(e => e.cat === c.k).reduce((s, e) => s + twd(e), 0) })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
   $('exp-stats').innerHTML = `<div class="stat"><b>$${money(total)}</b><span>總支出</span></div><div class="stat"><b>${list.length}</b><span>筆數</span></div><div class="stat"><b>$${money(dates.size ? total / dates.size : 0)}</b><span>日均（有花費日）</span></div>`;
-  const bud = Number(state.budget[state.group]) || 0;
-  if (bud > 0 && ui.expMonth !== 'all') {
-    const monthTotal = arr('expenses').filter(e => e.date.startsWith(ui.expMonth)).reduce((s, e) => s + twd(e), 0), over = monthTotal > bud;
-    $('exp-budget').innerHTML = `<div style="margin-bottom:14px"><div class="line"><span>🎯 本月預算</span><b class="${over ? 'neg' : ''}">$${money(monthTotal)} / $${money(bud)}</b></div><div class="bar ${over ? 'over' : ''}"><i style="width:${Math.min(100, monthTotal / bud * 100)}%"></i></div><div class="sub">${over ? `已超支 $${money(monthTotal - bud)} ⚠️` : `還剩 $${money(bud - monthTotal)}`}</div></div>`;
-  } else $('exp-budget').innerHTML = '';
+  if ($('exp-budget')) $('exp-budget').innerHTML = '';
   $('exp-donut').innerHTML = total > 0 ? `<div class="donut-wrap">${donut(byCat.map(x => ({ v: x.v, c: x.c })), total)}<div class="legend-list">${byCat.map(x => `<div><i style="background:${x.c}"></i>${x.e} ${x.n}<em>$${money(x.v)}（${Math.round(x.v / total * 100)}%）</em></div>`).join('')}</div></div>` : `<div class="empty">這個條件下還沒有帳目 💰</div>`;
   renderExpenseList(); renderSettle(list);
 }
@@ -1466,7 +1455,7 @@ function renderSettings() {
   if ($('set-sync-room')) $('set-sync-room').value = (state.sync && state.sync.room) || 'kevin-yuki-love-note';
   if ($('sw-sync')) $('sw-sync').classList.toggle('on', !!(state.sync && state.sync.enabled));
   $('set-members').value = members().join(',');
-  $('set-budget').value = state.budget[state.group] || '';
+  const _bEl = $('set-budget'); if (_bEl) _bEl.value = state.budget[state.group] || '';
   let size = 0; try { size = (localStorage.getItem(KEY) || '').length; } catch (e) { }
   $('storage-info').textContent = `資料已儲存在本機（約 ${(size / 1024).toFixed(1)} KB），已啟用夫妻行事曆、旅遊與記事本雲端同步。建議定期「匯出備份」。`;
 }
@@ -1499,7 +1488,7 @@ function saveMembers() {
   state.members[state.group] = uniq; persist(true); toast('☁️ 成員已更新');
 }
 function saveBudget() {
-  state.budget[state.group] = Math.max(0, parseFloat($('set-budget').value) || 0);
+  const _bEl = $('set-budget'); if (_bEl) state.budget[state.group] = Math.max(0, parseFloat(_bEl.value) || 0);
   persist(true); toast('☁️ 預算已儲存');
 }
 function download(name, text, mime) {
@@ -1755,6 +1744,746 @@ document.addEventListener('visibilitychange', () => {
     if (!mqttConnected) initCoupleSync();
   }
 });
+</script>
+<style id="tt-style">
+  .seg { display:flex; background:var(--soft); border-radius:99px; padding:3px; margin-bottom:10px; }
+  .seg button { flex:1; border:none; background:transparent; border-radius:99px; padding:7px; font-size:13px; color:var(--sub); }
+  .seg button.on { background:var(--card); color:var(--primary); box-shadow:0 2px 6px var(--shadow); }
+  .tt-bar { display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:8px; }
+  .tt-bar .chip { white-space:nowrap; padding:5px 10px; font-size:12px; }
+  .cdot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; }
+  #cal-days .day { min-width:0; min-height:76px; overflow:hidden; }
+  #cal-days .cell-label { min-width:0; }
+  .pill.ev { background:var(--c); color:#fff !important; }
+  .pill.ev.cont-l { border-top-left-radius:0; border-bottom-left-radius:0; margin-left:-3px; }
+  .pill.ev.cont-r { border-top-right-radius:0; border-bottom-right-radius:0; margin-right:-3px; }
+  @media (max-width:899px){ .pill.ev{ text-overflow:clip; } }
+  .item.tt { border-left-color:var(--c); }
+  .item.done b { text-decoration:line-through; opacity:.55; }
+  .swatches { display:flex; flex-wrap:wrap; gap:8px; }
+  .swatches .chip { width:32px; height:32px; border-radius:50%; padding:0; background:var(--c); border:3px solid transparent; }
+  .swatches .chip.on { background:var(--c); border-color:var(--text); transform:scale(1.12); }
+  .quick { display:flex; gap:8px; margin:10px 0; } .quick .search-input { flex:1; min-width:0; } .quick .btn-primary { width:auto; padding:0 16px; flex-shrink:0; }
+  .addgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:12px; }
+  .cmt { background:var(--soft); border-radius:14px; padding:8px 12px; margin-bottom:6px; font-size:13.5px; white-space:pre-wrap; word-break:break-word; }
+  .info { font-size:14px; line-height:1.9; word-break:break-word; } .info a { color:var(--primary); }
+  .toast.undo { pointer-events:auto; } .toast button { margin-left:10px; border:none; border-radius:99px; padding:3px 12px; background:#fff; color:#234; }
+  .stamp-on { background:var(--yellow); border:2px dashed var(--yellow-line); border-radius:16px; padding:8px 12px; margin-bottom:10px; font-size:13px; }
+</style>
+<script id="tt-ext">
+/* ================= TimeTree 風格擴充 ================= */
+const COLORS = { blue:'#4A90E2', green:'#2EAD74', mint:'#22B5C4', pink:'#F06292', red:'#E5484D', orange:'#F2872E', yellow:'#D9A300', purple:'#8E6CE0', brown:'#A9785A', gray:'#7C8A9A' };
+const CAT_COLOR = { work:'blue', remind:'orange', birthday:'pink', appt:'green', party:'purple', shift:'mint' };
+const SHIFTS = [
+  { k:'早班', time:'08:00', endTime:'17:00', color:'orange' }, { k:'中班', time:'16:00', endTime:'00:00', color:'blue' },
+  { k:'夜班', time:'00:00', endTime:'08:00', color:'purple' }, { k:'加班', time:'18:00', endTime:'21:00', color:'red' },
+  { k:'休假', time:'', endTime:'', color:'green' }, { k:'出差', time:'', endTime:'', color:'brown' }
+];
+if (!EV_CATS.some(c => c.v === 'shift')) EV_CATS.push({ v:'shift', l:'🕘 排班' });
+REPEATS.splice(1, 0, { v:'daily', l:'每天' }, { v:'weekdays', l:'平日（一～五）' });
+REPEATS.splice(4, 0, { v:'biweekly', l:'每兩週' });
+
+function ensure() {
+  state.memos = Array.isArray(state.memos) ? state.memos : [];
+  state.deletedMemos = Array.isArray(state.deletedMemos) ? state.deletedMemos : [];
+  state.prefs = { view:'month', monday:false, me:'', ...(state.prefs || {}) };
+}
+ensure();
+Object.assign(ui, { who:'all', color:'all', stamp:null, fromDay:null });
+const me = () => members().includes(state.prefs.me) ? state.prefs.me : (members()[0] || '我');
+const colorOf = e => COLORS[e.color] || COLORS[CAT_COLOR[e.cat]] || COLORS.blue;
+const spanOf = e => e.endDate && e.endDate > e.date ? Math.min(diffDays(e.date, e.endDate), 366) : 0;
+const whoText = e => (e.who || []).length ? e.who.join('、') : '全家';
+const visible = e => (ui.who === 'all' || !(e.who || []).length || e.who.includes(ui.who)) && (ui.color === 'all' || colorOf(e) === COLORS[ui.color]);
+const stampMe = o => { o.updatedAt = Date.now(); o.updatedBy = me(); return o; };
+
+/* ---------- 重複／跨日 ---------- */
+function startsOn(e, ds) {
+  if (ds < e.date || (e.until && ds > e.until) || (e.exdates || []).includes(ds)) return false;
+  const wd = parseD(ds).getDay();
+  switch (e.repeat) {
+    case 'daily': return true;
+    case 'weekdays': return wd > 0 && wd < 6;
+    case 'weekly': return diffDays(e.date, ds) % 7 === 0;
+    case 'biweekly': return diffDays(e.date, ds) % 14 === 0;
+    case 'monthly': return ds.slice(8) === e.date.slice(8);
+    case 'yearly': return ds.slice(5) === e.date.slice(5);
+    default: return ds === e.date;
+  }
+}
+function occStart(e, ds) { for (let i = 0; i <= spanOf(e); i++) { const s = addDays(ds, -i); if (startsOn(e, s)) return s; } return null; }
+occursOn = (e, ds) => occStart(e, ds) !== null;
+const timeText = e => e.time ? e.time + (e.endTime ? '–' + e.endTime : '') : '整天';
+
+function evItem(e, ds) {
+  const n = spanOf(e) ? `第 ${diffDays(occStart(e, ds) || e.date, ds) + 1}/${spanOf(e) + 1} 天 ・ ` : '';
+  const ck = e.checklist || [], cm = e.comments || [];
+  return `<div class="item tt" style="--c:${colorOf(e)}" onclick="openEventDetail('${e.id}','${ds}')"><div class="grow"><b>${esc(e.title)}</b>
+    <div class="sub">${n}⏰ ${esc(timeText(e))} ・ ${esc(whoText(e))}${e.location ? ' ・ 📍' + esc(e.location) : ''}${ck.length ? ` ・ ☑️${ck.filter(c => c.done).length}/${ck.length}` : ''}${cm.length ? ' ・ 💬' + cm.length : ''}</div></div><span class="badge blue">${esc(evCatLabel(e.cat))}</span></div>`;
+}
+
+/* ---------- 當日面板 ---------- */
+function openDay(ds) {
+  const [y, m, d] = ds.split('-').map(Number), lu = lunarOf(y, m, d), info = dayInfo(ds);
+  const evs = info.events.filter(visible), ph = periodDetailHtml(ds);
+  let h = `<div class="row between"><button class="nav-btn" onclick="openDay('${addDays(ds, -1)}')">◀</button><div class="sub" style="text-align:center">${esc(lu.full || '')}${lu.labels.length ? '<br><b style="color:var(--danger)">' + esc(lu.labels.join('、')) + '</b>' : ''}</div><button class="nav-btn" onclick="openDay('${addDays(ds, 1)}')">▶</button></div>
+  <div class="quick"><input class="search-input" id="q-add" placeholder="快速新增：19:00 晚餐" onkeydown="if(event.key==='Enter'&&!event.isComposing)quickAdd('${ds}')"><button class="btn-primary" onclick="quickAdd('${ds}')">新增</button></div>
+  <div class="sub-title"><span>📋 當日事件</span><span class="badge">${evs.length + info.trips.length + info.notes.length + info.exps.length} 筆</span></div>`;
+  h += evs.map(e => evItem(e, ds)).join('') + ph;
+  h += info.trips.map(t => `<div class="item trip" onclick="ui.fromDay=null;goTrip('${t.id}')"><div class="grow"><b>${esc(t.icon || '✈️')} ${esc(t.title)}</b><div class="sub">${t.start} ~ ${t.end}</div></div></div>`).join('');
+  h += info.notes.map(n => `<div class="item note" onclick="openNoteForm('${n.id}')"><div class="grow"><b>📝 ${esc(n.title)}</b></div></div>`).join('');
+  h += info.exps.map(e => `<div class="item exp" onclick="openExpenseForm('${e.id}')"><div class="grow">${catOf(e.cat).e} <b>${esc(e.title)}</b></div><span class="badge green">$${money(twd(e))}</span></div>`).join('');
+  if (!evs.length && !ph && !info.trips.length && !info.notes.length && !info.exps.length) h += '<div class="empty">這天還沒有任何安排 ☁️</div>';
+  h += `<div class="sub-title"><span>＋ 新增事項</span></div><button class="btn-primary" onclick="openEventForm(null,'${ds}')">📌 新增行程／提醒</button>
+  <div class="addgrid">${[['openTripForm', '✈️ 旅遊'], ['openNoteForm', '📝 記事'], ['openExpenseForm', '💰 記帳'], ['openPeriodForm', '🌸 經期']].map(([f, l]) => `<button class="mini" onclick="${f}(null,'${ds}')">${l}</button>`).join('')}<button class="mini" onclick="openMemo(null,'${ds}')">✅ 待辦</button><button class="mini" onclick="shareDay('${ds}')">📋 複製當日</button></div>`;
+  showSheet(`📅 ${m}月${d}日 週${WEEK[parseD(ds).getDay()]}`, h);
+  ui.fromDay = ds;
+}
+dayTap = ds => { if (ui.stamp) return applyStamp(ds); selectDay(ds); openDay(ds); };
+const _close = closeSheet;
+closeSheet = () => { ui.fromDay = null; _close(); };
+function backOrClose() { if (ui.fromDay) openDay(ui.fromDay); else _close(); }
+submitSheet = () => { const r = collect(sheet.fields); if (r.error) return toast(r.error); const msg = sheet.save(r.v); if (typeof msg === 'string') return toast(msg); backOrClose(); toast('☁️ 已儲存'); };
+deleteSheet = () => { if (!confirm('確定要刪除嗎？')) return; sheet.del(); backOrClose(); if (!$('toast').classList.contains('undo')) toast('已刪除'); };
+function shareDay(ds) {
+  const i = dayInfo(ds);
+  copyText([`📅 ${ds}（週${WEEK[parseD(ds).getDay()]}）`, ...i.events.filter(visible).map(e => `・${timeText(e)} ${e.title}（${whoText(e)}）`), ...i.trips.map(t => `・✈️ ${t.title}`)].join('\n'));
+}
+
+/* ---------- 快速輸入解析 ---------- */
+function parseQuick(text, base) {
+  let s = ' ' + text.trim() + ' ', date = base, time = '', m;
+  const today = fmt(new Date()), take = x => { s = s.replace(x, ' '); };
+  if ((m = s.match(/大後天|後天|明天|今天/))) { date = addDays(today, { 今天:0, 明天:1, 後天:2, 大後天:3 }[m[0]]); take(m[0]); }
+  else if ((m = s.match(/(下)?(?:週|星期|禮拜)([一二三四五六日天])/))) {
+    const t = '日一二三四五六'.indexOf(m[2] === '天' ? '日' : m[2]), now = new Date().getDay();
+    const n = m[1] ? ((t + 6) % 7) - ((now + 6) % 7) + 7 : (t - now + 7) % 7;
+    date = addDays(today, n); take(m[0]);
+  } else if ((m = s.match(/(?<!\d)(1[0-2]|0?[1-9])[\/月](3[01]|[12]\d|0?[1-9])(?!\d)日?/))) {
+    let y = new Date().getFullYear(), d = `${y}-${pad(+m[1])}-${pad(+m[2])}`;
+    if (d < today) d = `${y + 1}${d.slice(4)}`;
+    if (fmt(parseD(d)) === d) { date = d; take(m[0]); }
+  }
+  if ((m = s.match(/(凌晨|早上|上午|中午|下午|晚上)?\s*(?<!\d)([01]?\d|2[0-3])(?:[:：]([0-5]\d)|[點点](半|[0-5]?\d分?)?)/))) {
+    let h = +m[2]; const min = m[3] ? +m[3] : m[4] === '半' ? 30 : m[4] ? parseInt(m[4], 10) : 0;
+    if (/下午|晚上/.test(m[1] || '') && h < 12) h += 12;
+    if (m[1] === '中午' && h < 3) h += 12;
+    time = `${pad(h)}:${pad(min)}`; take(m[0]);
+  }
+  return { title: s.replace(/\s+/g, ' ').trim(), date, time };
+}
+function quickAdd(ds) {
+  const raw = $('q-add').value, p = parseQuick(raw, ds);
+  if (!p.title) return toast('請輸入事項名稱');
+  arr('events').unshift(stampMe({ id: uid(), ...p, cat:'remind', repeat:'none', lead:'1', who:[], color:'' }));
+  persist(false); selectDay(p.date); openDay(p.date); toast(`☁️ 已新增到 ${p.date.slice(5)}`);
+}
+
+/* ---------- 表單 ---------- */
+const _field = fieldHtml;
+fieldHtml = (f, v) => f.type !== 'swatch' ? _field(f, v) : `<div class="fld"><label class="lab">${f.label}</label><div class="swatches" id="f_${f.key}">${Object.keys(COLORS).map(k => `<button type="button" class="chip ${k === v ? 'on' : ''}" data-v="${k}" style="--c:${COLORS[k]}" aria-label="${k}" onclick="pickChip(this)"></button>`).join('')}</div></div>`;
+const _collect = collect;
+collect = fields => { const r = _collect(fields.map(f => f.type === 'swatch' ? { ...f, type:'chips' } : f)); return r; };
+
+openEventForm = (id, date, preset) => {
+  const e = id ? arr('events').find(x => x.id === id) : null, ds = date || ui.sel;
+  openForm({
+    title: e ? '編輯行程' : '新增行程',
+    fields: [
+      { key:'title', label:'標題', ph:'例：牙醫回診', req:true },
+      { key:'cat', label:'類型', type:'chips', options:EV_CATS },
+      { key:'color', label:'顏色標籤（不選＝依類型）', type:'swatch' },
+      { key:'who', label:'參與成員（不選＝全家）', type:'members', options:members() },
+      { key:'date', label:'開始日期', type:'date', half:true, req:true },
+      { key:'endDate', label:'結束日期（跨日才填）', type:'date', half:true },
+      { key:'time', label:'開始時間（空白＝整天）', type:'time', half:true },
+      { key:'endTime', label:'結束時間', type:'time', half:true },
+      { key:'repeat', label:'重複', type:'select', half:true, options:REPEATS },
+      { key:'until', label:'重複到（可空白）', type:'date', half:true },
+      { key:'lead', label:'提前幾天提醒', type:'select', half:true, options:[['0','僅當天'],['1','前一天'],['2','前 2 天'],['3','前 3 天'],['7','前 7 天']].map(([v,l]) => ({ v, l })) },
+      { key:'alarm', label:'時間到前通知', type:'select', half:true, options:[['','不通知'],['0','準時'],['10','10 分鐘前'],['30','30 分鐘前'],['60','1 小時前']].map(([v,l]) => ({ v, l })) },
+      { key:'countdown', label:'顯示倒數日', type:'chips', options:[{ v:'', l:'否' }, { v:'1', l:'⏳ 是' }] },
+      { key:'location', label:'地點', ph:'例：台中高鐵站' },
+      { key:'url', label:'網址', ph:'https://' },
+      { key:'note', label:'備註', type:'textarea' }
+    ],
+    values: e ? { color:'', who:[], countdown:'', alarm:'', ...e } : { cat:'remind', color:'', countdown:'', date:ds, repeat:'none', lead:'1', alarm:'', who: ui.who === 'all' ? [] : [ui.who], ...(preset || {}) },
+    save: v => {
+      if (v.endDate && v.endDate < v.date) return '結束日期不能早於開始日期';
+      if ((!v.endDate || v.endDate === v.date) && v.time && v.endTime && v.endTime < v.time && v.cat !== 'shift') return '結束時間早於開始時間（跨夜請填結束日期）';
+      if (v.until && v.until < v.date) return '「重複到」不能早於開始日期';
+      const clash = v.time && arr('events').find(x => x !== e && x.time && occursOn(x, v.date) && x.time < (v.endTime || v.time) && (x.endTime || x.time) > v.time);
+      if (clash && !confirm(`這個時段和「${clash.title}」重疊，仍要儲存嗎？`)) return '請調整時間';
+      if (e) stampMe(Object.assign(e, v)); else arr('events').unshift(stampMe({ id:uid(), ...v }));
+      persist(false);
+    },
+    del: e ? () => removeEvent(e.id) : null
+  });
+};
+function removeEvent(id) {
+  const e = arr('events').find(x => x.id === id); if (!e) return;
+  state.deletedEvents = [...new Set([...(state.deletedEvents || []), id])].slice(-200);
+  state.events[state.group] = arr('events').filter(x => x.id !== id); persist(false);
+  const t = $('toast'); t.innerHTML = '已刪除<button>復原</button>'; t.classList.add('on', 'undo');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on', 'undo'), 6000);
+  t.querySelector('button').onclick = () => { arr('events').unshift(stampMe({ ...e, id:uid() })); t.classList.remove('on', 'undo'); persist(false); if (ui.fromDay) openDay(ui.fromDay); };
+}
+const _toast = toast;
+toast = m => { $('toast').classList.remove('undo'); _toast(m); };
+
+/* ---------- 事件詳情：清單＋留言 ---------- */
+function openEventDetail(id, ds) {
+  const e = arr('events').find(x => x.id === id); if (!e) return backOrClose();
+  ds = ds || e.date; const start = occStart(e, ds) || e.date, from = ui.fromDay, top = $('sheet').scrollTop, same = $('sheet').dataset.ev === id && $('sheet').classList.contains('on');
+  const url = /^https?:\/\//i.test(e.url || '') ? e.url : '';
+  let h = `<div class="item tt" style="--c:${colorOf(e)};cursor:default"><div class="grow"><b>${esc(e.title)}</b><div class="sub">${esc(evCatLabel(e.cat))}</div></div></div>
+  <div class="info">📅 ${start}${spanOf(e) ? ' ~ ' + addDays(start, spanOf(e)) : ''}<br>⏰ ${esc(timeText(e))}<br>👥 ${esc(whoText(e))}<br>🔁 ${(REPEATS.find(r => r.v === (e.repeat || 'none')) || REPEATS[0]).l}${e.until ? '（到 ' + esc(e.until) + '）' : ''}
+  ${e.location ? `<br>📍 <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.location)}">${esc(e.location)}</a>` : ''}${url ? `<br>🔗 <a target="_blank" rel="noopener" href="${esc(url)}">${esc(url)}</a>` : ''}${e.note ? '<br>📝 ' + esc(e.note).replace(/\n/g, '<br>') : ''}</div>
+  <div class="sub-title"><span>☑️ 待辦清單</span></div>${(e.checklist || []).map((c, i) => `<div class="ck ${c.done ? 'done' : ''}"><button class="box" onclick="evCheck('${id}','${ds}',${i})">${c.done ? '✓' : ''}</button><span>${esc(c.text)}</span><button class="x" onclick="evCheckDel('${id}','${ds}',${i})">✕</button></div>`).join('')}
+  <div class="quick"><input class="search-input" id="ev-ck" placeholder="新增清單項目" onkeydown="if(event.key==='Enter'&&!event.isComposing)evAdd('${id}','${ds}','checklist','ev-ck')"><button class="btn-primary" onclick="evAdd('${id}','${ds}','checklist','ev-ck')">＋</button></div>
+  <div class="sub-title"><span>💬 留言（以 ${esc(me())} 發送）</span></div>${(e.comments || []).map(c => `<div class="cmt"><div class="sub">${esc(c.by)} ・ ${new Date(c.at).toLocaleString('zh-TW', { month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit' })}</div>${esc(c.text)}</div>`).join('')}
+  <div class="quick"><input class="search-input" id="ev-cm" placeholder="跟對方說…" onkeydown="if(event.key==='Enter'&&!event.isComposing)evAdd('${id}','${ds}','comments','ev-cm')"><button class="btn-primary" onclick="evAdd('${id}','${ds}','comments','ev-cm')">送出</button></div>
+  <div class="addgrid"><button class="mini on" onclick="openEventForm('${id}')">✏️ 編輯</button><button class="mini" onclick="copyEvent('${id}','${start}')">📄 複製</button><button class="mini" onclick="exportEventICS('${id}')">📅 手機日曆</button>
+  ${e.repeat && e.repeat !== 'none' ? `<button class="mini danger" onclick="skipOnce('${id}','${start}')">只刪這一次</button>` : ''}<button class="mini danger" onclick="if(confirm('確定刪除整個行程？')){removeEvent('${id}');backOrClose()}">🗑 刪除</button>${from ? `<button class="mini" onclick="openDay('${from}')">↩ 返回當日</button>` : ''}</div>`;
+  showSheet('行程內容', h); $('sheet').dataset.ev = id; if (same) $('sheet').scrollTop = top;
+}
+function evEdit(id, ds, fn) { const e = arr('events').find(x => x.id === id); if (!e) return; fn(e); stampMe(e); persist(false); openEventDetail(id, ds); }
+function evAdd(id, ds, key, input) { const text = $(input).value.trim(); if (text) evEdit(id, ds, e => (e[key] = e[key] || []).push({ id:uid(), text, done:false, by:me(), at:Date.now() })); }
+function evCheck(id, ds, i) { evEdit(id, ds, e => e.checklist[i].done = !e.checklist[i].done); }
+function evCheckDel(id, ds, i) { evEdit(id, ds, e => e.checklist.splice(i, 1)); }
+function skipOnce(id, s) { if (!confirm(`只刪除 ${s} 這一次？`)) return; const e = arr('events').find(x => x.id === id); e.exdates = [...(e.exdates || []), s]; stampMe(e); persist(false); backOrClose(); }
+function copyEvent(id, s) {
+  const e = arr('events').find(x => x.id === id), c = JSON.parse(JSON.stringify(e));
+  ['id', 'comments', 'exdates', 'updatedAt', 'updatedBy'].forEach(k => delete c[k]);
+  (c.checklist || []).forEach(x => x.done = false);
+  if (c.endDate) c.endDate = addDays(s, spanOf(e)); c.date = s;
+  openEventForm(null, s, c);
+}
+
+/* ---------- 月／週／清單檢視 ---------- */
+const calCard = $('cal-days').closest('.card');
+calCard.insertAdjacentHTML('afterbegin', '<div class="seg" id="seg"></div><div class="tt-bar" id="tt-filter"></div><div id="tt-stamp"></div>');
+calCard.insertAdjacentHTML('beforeend', '<div id="tt-alt"></div>');
+calCard.parentElement.insertBefore(calCard, $('remind-card'));
+$('remind-card').insertAdjacentHTML('beforebegin', '<div class="card" id="count-card"><div class="card-title"><span>⏳ 倒數日</span></div><div id="count-list"></div></div>');
+function setView(v) { state.prefs.view = v; saveState(true); renderCalendar(); }
+function setFilter(k, v) { ui[k] = v; renderCalendar(); }
+const weekStart = ds => addDays(ds, -((parseD(ds).getDay() - (state.prefs.monday ? 1 : 0) + 7) % 7));
+const _month = changeMonth;
+changeMonth = d => { if (state.prefs.view === 'week') { selectDay(addDays(ui.sel, d * 7)); } else _month(d); };
+
+renderCalendar = () => {
+  ensure();
+  const v = state.prefs.view, off = state.prefs.monday ? 1 : 0, today = fmt(new Date());
+  $('seg').innerHTML = [['month','月'],['week','週'],['list','清單']].map(([k,l]) => `<button class="${v === k ? 'on' : ''}" onclick="setView('${k}')">${l}</button>`).join('');
+  $('tt-filter').innerHTML = ['all', ...members()].map(m => `<button class="chip ${ui.who === m ? 'on' : ''}" data-m="${esc(m)}" onclick="setFilter('who',this.dataset.m)">${m === 'all' ? '👥 全部' : esc(m)}</button>`).join('')
+    + `<button class="chip ${ui.stamp ? 'on' : ''}" onclick="openStamps()">🕘 排班</button>` + Object.keys(COLORS).map(k => `<button class="chip ${ui.color === k ? 'on' : ''}" aria-label="${k}" onclick="setFilter('color',ui.color==='${k}'?'all':'${k}')"><span class="cdot" style="background:${COLORS[k]};margin:0"></span></button>`).join('');
+  $('tt-stamp').innerHTML = ui.stamp ? `<div class="stamp-on row between"><span>排班中：<b>${ui.stamp.k}</b> 點日期新增，再點一次取消</span><button class="mini on" onclick="ui.stamp=null;setView('month')">完成</button></div>` : '';
+  $('cal-title').textContent = `${ui.y}年 ${ui.m + 1}月`;
+  if (typeof Solar !== 'undefined') { try { const l = Solar.fromYmd(ui.y, ui.m + 1, 15).getLunar(); $('cal-lunar-year').textContent = `${l.getYearInGanZhi()}年（${tc(l.getYearShengXiao())}年）`; } catch (e) { } }
+  const grid = $('cal-days'), heads = grid.previousElementSibling;
+  heads.innerHTML = [0,1,2,3,4,5,6].map(i => { const w = (i + off) % 7; return `<div class="wk" style="${w === 0 ? 'color:var(--danger)' : w === 6 ? 'color:var(--primary)' : ''}">${WEEK[w]}</div>`; }).join('');
+  heads.style.display = grid.style.display = v === 'month' ? 'grid' : 'none';
+  const alt = $('tt-alt'); alt.innerHTML = '';
+  if (v === 'month') {
+    const first = (new Date(ui.y, ui.m, 1).getDay() - off + 7) % 7, dim = new Date(ui.y, ui.m + 1, 0).getDate();
+    const begin = addDays(`${ui.y}-${pad(ui.m + 1)}-01`, -first), cells = Math.ceil((first + dim) / 7) * 7;
+    let h = '';
+    for (let i = 0; i < cells; i++) {
+      const ds = addDays(begin, i), [y, m, d] = ds.split('-').map(Number), out = m !== ui.m + 1, lu = lunarOf(y, m, d), info = dayInfo(ds), pi = periodDay(ds), wd = parseD(ds).getDay();
+      const evs = info.events.filter(visible).sort((a, b) => spanOf(b) - spanOf(a));
+      const pills = [...info.trips.map(t => `<em class="pill trip">${esc((t.icon || '✈️') + t.title)}</em>`), ...evs.map(e => { const s = occStart(e, ds), n = diffDays(s, ds); return `<em class="pill ev ${n > 0 ? 'cont-l' : ''} ${n < spanOf(e) ? 'cont-r' : ''}" style="--c:${colorOf(e)}">${esc(e.title)}</em>`; })];
+      h += `<div class="day ${ds === today ? 'today' : ''} ${lu.isHol ? 'holiday' : ''} ${pi.rec ? 'period' : pi.pred ? 'pred' : ''} ${ds === ui.sel ? 'sel' : ''}" style="${out ? 'opacity:.4' : ''}" data-d="${ds}" onclick="dayTap('${ds}')"><span class="pmark">${pi.rec || pi.pred ? '🌸' : pi.ovul ? '🌼' : ''}</span><span class="solar ${lu.off || wd === 0 ? 'off' : ''}">${d}</span><span class="lunar ${lu.fest ? 'fest' : ''}">${esc(lu.sub)}</span><span class="dots">${info.notes.length ? '<i class="dot note"></i>' : ''}${info.exps.length ? '<i class="dot exp"></i>' : ''}</span><span class="cell-label">${pills.slice(0, 3).join('')}${pills.length > 3 ? `<em class="pill more">+${pills.length - 3}</em>` : ''}</span></div>`;
+    }
+    grid.innerHTML = h;
+  } else {
+    const start = v === 'week' ? weekStart(ui.sel) : `${ui.y}-${pad(ui.m + 1)}-01`;
+    const len = v === 'week' ? 7 : new Date(ui.y, ui.m + 1, 0).getDate();
+    let h = '';
+    for (let i = 0; i < len; i++) {
+      const ds = addDays(start, i), info = dayInfo(ds), evs = info.events.filter(visible);
+      if (v === 'list' && !evs.length && !info.trips.length) continue;
+      h += `<div class="day-head"><span>${ds.slice(5)} 週${WEEK[parseD(ds).getDay()]}${ds === today ? '・今天' : ''}</span><button class="mini" onclick="dayTap('${ds}')">＋</button></div>` + info.trips.map(t => `<div class="item trip" onclick="goTrip('${t.id}')"><b>${esc((t.icon || '✈️') + ' ' + t.title)}</b></div>`).join('') + evs.map(e => evItem(e, ds)).join('');
+    }
+    alt.innerHTML = h || '<div class="empty">這個月沒有行程 ☁️</div>';
+  }
+  const cd = arr('events').filter(e => e.countdown === '1' && visible(e)).map(e => { for (let i = 0; i <= 800; i++) { const ds = addDays(today, i); if (startsOn(e, ds)) return { e, i, ds }; } }).filter(Boolean).sort((a, b) => a.i - b.i);
+  $('count-card').style.display = cd.length ? '' : 'none';
+  $('count-list').innerHTML = cd.map(x => `<div class="item tt" style="--c:${colorOf(x.e)}" onclick="openEventDetail('${x.e.id}','${x.ds}')"><div class="grow"><b>${esc(x.e.title)}</b><div class="sub">${x.ds}</div></div><span class="badge pink">${x.i ? '還有 ' + x.i + ' 天' : '就是今天 🎉'}</span></div>`).join('');
+  renderDayDetail(); renderUpcoming();
+};
+renderDayDetail = () => {
+  const [y, m, d] = ui.sel.split('-').map(Number), lu = lunarOf(y, m, d), info = dayInfo(ui.sel), evs = info.events.filter(visible);
+  $('sel-label').textContent = `📅 ${m}月${d}日 週${WEEK[parseD(ui.sel).getDay()]}`;
+  $('sel-count').textContent = `${evs.length + info.trips.length} 個安排`;
+  $('sel-detail').innerHTML = `<div class="sub">${esc(lu.full || '')}</div><div style="margin-top:8px">${evs.map(e => evItem(e, ui.sel)).join('')}${info.trips.map(t => `<div class="item trip" onclick="goTrip('${t.id}')"><b>${esc((t.icon || '✈️') + ' ' + t.title)}</b></div>`).join('')}</div><button class="btn-ghost" onclick="openDay(ui.sel)">開啟當日面板／新增事項</button>`;
+};
+renderUpcoming = () => {
+  const today = fmt(new Date()), list = [], ps = periodPredStarts();
+  for (let i = 0; i <= 30; i++) {
+    const ds = addDays(today, i);
+    arr('trips').forEach(t => { if (t.start === ds) list.push({ ds, i, c:'trip', title:(t.icon || '✈️') + ' ' + t.title }); });
+    arr('events').filter(visible).forEach(e => { if (e.cat !== 'shift' && (startsOn(e, ds) || (i === 0 && occursOn(e, ds)))) list.push({ ds, i, c:'event', title:e.title, t:e.time }); });
+    if (ps.includes(ds)) list.push({ ds, i, c:'period', title:'🌸 預測經期開始' });
+  }
+  $('upcoming-count').textContent = `${list.length} 項`;
+  $('upcoming').innerHTML = list.map(x => `<div class="item ${x.c}" onclick="goDate('${x.ds}')"><div class="grow"><b>${esc(x.title)}</b><div class="sub">${x.ds.slice(5)} 週${WEEK[parseD(x.ds).getDay()]} ${esc(x.t || '')}</div></div><span class="badge ${x.i <= 1 ? 'pink' : 'blue'}">${x.i === 0 ? '今天' : x.i === 1 ? '明天' : x.i + ' 天後'}</span></div>`).join('') || '<div class="empty">未來 30 天沒有提醒 ☁️</div>';
+};
+collectReminders = () => {
+  const today = fmt(new Date()), out = [], ps = periodPredStarts();
+  for (let i = 0; i <= 7; i++) {
+    const ds = addDays(today, i);
+    arr('events').forEach(e => { const lead = e.lead == null || e.lead === '' ? 1 : Number(e.lead); if (e.cat !== 'shift' && i <= lead && startsOn(e, ds)) out.push({ i, ds, type:'event', id:e.id, title:e.title, time:e.time || '', sub:`${timeText(e)} ・ ${whoText(e)}` }); });
+    if (i <= 1) {
+      arr('trips').forEach(t => { if (t.start === ds) out.push({ i, ds, type:'trip', id:t.id, title:`${t.icon || '✈️'} ${t.title}（出發）`, time:t.time || '', sub:'' }); });
+      if (ps.includes(ds)) out.push({ i, ds, type:'period', id:'p', title:'🌸 預測經期開始', time:'', sub:'僅供參考' });
+    }
+  }
+  return out.sort((a, b) => a.i - b.i || a.time.localeCompare(b.time));
+};
+
+/* ---------- 排班 ---------- */
+function openStamps() { showSheet('🕘 選擇班別', `<div class="sub">排班對象：${esc(ui.who === 'all' ? me() : ui.who)}（可先用上方成員篩選切換）</div><div class="grid2" style="margin-top:10px">${SHIFTS.map((s, i) => `<button class="btn-ghost" onclick="startStamp(${i})"><span class="cdot" style="background:${COLORS[s.color]}"></span>${s.k} ${s.time}</button>`).join('')}</div>`); }
+function startStamp(i) { ui.stamp = { ...SHIFTS[i], who: ui.who === 'all' ? me() : ui.who }; closeSheet(); setView('month'); }
+function applyStamp(ds) {
+  const s = ui.stamp, title = `${s.who} ${s.k}`, old = arr('events').find(e => e.cat === 'shift' && e.date === ds && e.title === title);
+  ui.sel = ds;
+  if (old) { state.deletedEvents = [...(state.deletedEvents || []), old.id].slice(-200); state.events[state.group] = arr('events').filter(x => x !== old); }
+  else arr('events').push(stampMe({ id:uid(), title, cat:'shift', date:ds, time:s.time, endTime:s.endTime, color:s.color, who:[s.who], repeat:'none', lead:'0' }));
+  persist(false);
+}
+
+/* ---------- 共用待辦備忘 ---------- */
+$('tab-life').insertAdjacentHTML('afterbegin', '<div class="card"><div class="card-title"><span>✅ 共用待辦備忘</span><button class="mini on" onclick="openMemo()">＋ 新增</button></div><div id="memo-list"></div></div>');
+function openMemo(id, due) {
+  const m = id ? state.memos.find(x => x.id === id) : null;
+  openForm({ title: m ? '編輯待辦' : '新增待辦', fields: [
+    { key:'text', label:'事項', req:true, ph:'例：繳管理費' }, { key:'due', label:'期限（可空白）', type:'date' },
+    { key:'who', label:'負責人（不選＝全家）', type:'members', options:members() }, { key:'note', label:'備註', type:'textarea' }],
+    values: m ? { ...m } : { due: due || '', who:[] },
+    save: v => { if (m) stampMe(Object.assign(m, v)); else state.memos.unshift(stampMe({ id:uid(), done:false, ...v })); persist(false); },
+    del: m ? () => { state.deletedMemos = [...state.deletedMemos, id].slice(-200); state.memos = state.memos.filter(x => x.id !== id); persist(false); } : null });
+}
+function toggleMemo(id) { const m = state.memos.find(x => x.id === id); m.done = !m.done; stampMe(m); persist(false); }
+const _notes = renderNotes;
+renderNotes = () => {
+  ensure(); _notes();
+  const t = fmt(new Date());
+  $('memo-list').innerHTML = [...state.memos].sort((a, b) => a.done - b.done || (a.due || '9').localeCompare(b.due || '9')).map(m => `<div class="item note ${m.done ? 'done' : ''}" onclick="openMemo('${m.id}')"><button class="mini ${m.done ? 'on' : ''}" onclick="event.stopPropagation();toggleMemo('${m.id}')">${m.done ? '✓' : '○'}</button><div class="grow"><b>${esc(m.text)}</b><div class="sub">${esc(whoText(m))}${m.due ? ' ・ 期限 ' + esc(m.due) : ''}</div></div>${!m.done && m.due && m.due < t ? '<span class="badge pink">逾期</span>' : ''}</div>`).join('') || '<div class="empty">沒有待辦事項</div>';
+};
+
+/* ---------- 動態 ---------- */
+function openFeed() {
+  const f = [];
+  arr('events').forEach(e => { if (e.cat !== 'shift') f.push({ at:e.updatedAt, t:`${e.updatedBy || '有人'} 更新了「${e.title}」`, e }); (e.comments || []).forEach(c => f.push({ at:c.at, t:`${c.by} 在「${e.title}」留言：${c.text}`, e })); });
+  state.memos.forEach(m => f.push({ at:m.updatedAt, t:`${m.updatedBy || '有人'} 更新待辦「${m.text}」` }));
+  showSheet('🕘 最新動態', f.sort((a, b) => b.at - a.at).slice(0, 40).map(x => `<div class="item event" ${x.e ? `onclick="openEventDetail('${x.e.id}')"` : ''}><div class="grow"><b>${esc(x.t)}</b><div class="sub">${new Date(x.at).toLocaleString('zh-TW')}</div></div></div>`).join('') || '<div class="empty">還沒有動態</div>');
+}
+document.querySelector('.hd-btns:not(.left)').insertAdjacentHTML('afterbegin', '<button class="icon-btn" onclick="openFeed()" title="動態" aria-label="動態">💬</button>');
+
+/* ---------- 設定 ---------- */
+$('tab-settings').insertAdjacentHTML('afterbegin', `<div class="card"><div class="card-title">📆 行事曆偏好</div>
+  <div class="set-row"><span>🙋 這支手機是誰</span><select class="inp" id="set-me" onchange="state.prefs.me=this.value;saveState(true)"></select></div>
+  <div class="set-row"><span>週一為一週開始</span><button class="switch" id="sw-mon" onclick="state.prefs.monday=!state.prefs.monday;saveState(true);renderSettings()"></button></div>
+  <button class="btn-ghost" style="margin-top:10px" onclick="$('ics-file').click()">📥 匯入 .ics 行事曆（Google 日曆等）</button><input type="file" id="ics-file" accept=".ics,text/calendar" hidden onchange="importICS(event)"></div>`);
+const _settings = renderSettings;
+renderSettings = () => { ensure(); _settings(); $('set-me').innerHTML = members().map(m => `<option ${m === me() ? 'selected' : ''}>${esc(m)}</option>`).join(''); $('sw-mon').classList.toggle('on', state.prefs.monday); };
+
+/* ---------- ICS 匯入／匯出 ---------- */
+function importICS(ev) {
+  const file = ev.target.files[0]; if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    const blocks = String(rd.result).replace(/\r?\n[ \t]/g, '').split('BEGIN:VEVENT').slice(1);
+    const un = s => (s || '').replace(/\\n/gi, '\n').replace(/\\([,;\\])/g, '$1');
+    const when = s => { const m = (s || '').match(/(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)\d\d(Z)?)?/); if (!m) return null; if (m[6]) { const d = new Date(Date.UTC(m[1], m[2] - 1, m[3], m[4], m[5])); return { d:fmt(d), t:`${pad(d.getHours())}:${pad(d.getMinutes())}` }; } return { d:`${m[1]}-${m[2]}-${m[3]}`, t:m[4] ? `${m[4]}:${m[5]}` : '' }; };
+    let n = 0;
+    blocks.forEach(b => {
+      const body = b.split('END:VEVENT')[0].replace(/BEGIN:VALARM[\s\S]*?END:VALARM/g, '');
+      const get = k => (body.match(new RegExp('^' + k + '(?:;[^:\\r\\n]*)?:(.*)$', 'm')) || [])[1]?.trim();
+      const s = when(get('DTSTART')), title = un(get('SUMMARY')); if (!s || !title) return;
+      const en = when(get('DTEND')); let endDate = en ? (!s.t ? addDays(en.d, -1) : en.d) : '';
+      if (endDate <= s.d) endDate = '';
+      const rule = get('RRULE') || '', freq = (rule.match(/FREQ=(\w+)/) || [])[1];
+      const repeat = { DAILY:'daily', WEEKLY:'weekly', MONTHLY:'monthly', YEARLY:'yearly' }[freq] || 'none';
+      const u = when((rule.match(/UNTIL=([\dTZ]+)/) || [])[1]);
+      if (arr('events').some(x => x.title === title && x.date === s.d && (x.time || '') === s.t)) return;
+      arr('events').push(stampMe({ id:uid(), title, date:s.d, time:s.t, endTime:en ? en.t : '', endDate, repeat, until:u ? u.d : '', cat:'remind', lead:'1', location:un(get('LOCATION')), note:un(get('DESCRIPTION')) })); n++;
+    });
+    persist(false); toast(`📥 匯入 ${n} 筆行程`);
+  };
+  rd.readAsText(file); ev.target.value = '';
+}
+buildVEvent = item => {
+  const c = s => s.replace(/-/g, ''), t = s => s.replace(':', '') + '00';
+  const L = ['BEGIN:VEVENT', `UID:${item.uid}@cinnamoroll-planner`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`, `SUMMARY:${icsEsc(item.title)}`];
+  if (item.desc) L.push(`DESCRIPTION:${icsEsc(item.desc)}`);
+  if (item.location) L.push(`LOCATION:${icsEsc(item.location)}`);
+  const end = item.end || item.start;
+  if (item.time) {
+    let ed = end, et = item.endTime;
+    if (!et) { const [h, m] = item.time.split(':').map(Number); et = `${pad((h + 1) % 24)}:${pad(m)}`; }
+    if (ed + et <= item.start + item.time) ed = addDays(item.start, 1);
+    L.push(`DTSTART:${c(item.start)}T${t(item.time)}`, `DTEND:${c(ed)}T${t(et)}`);
+  } else L.push(`DTSTART;VALUE=DATE:${c(item.start)}`, `DTEND;VALUE=DATE:${c(addDays(end, 1))}`);
+  const R = { daily:'FREQ=DAILY', weekdays:'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR', weekly:'FREQ=WEEKLY', biweekly:'FREQ=WEEKLY;INTERVAL=2', monthly:'FREQ=MONTHLY', yearly:'FREQ=YEARLY' }[item.repeat];
+  if (R) {
+    L.push('RRULE:' + R + (item.until ? `;UNTIL=${c(item.until)}${item.time ? 'T235959' : ''}` : ''));
+    (item.exdates || []).forEach(x => L.push(item.time ? `EXDATE:${c(x)}T${t(item.time)}` : `EXDATE;VALUE=DATE:${c(x)}`));
+  }
+  const lead = item.lead == null || item.lead === '' ? 1 : Number(item.lead);
+  const trig = [lead > 0 ? `-P${lead}D` : (item.time ? '-PT30M' : 'PT8H'), item.alarm ? `-PT${Number(item.alarm)}M` : '-PT1H'];
+  trig.forEach(x => L.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsEsc(item.title)}`, `TRIGGER:${x}`, 'END:VALARM'));
+  L.push('END:VEVENT'); return L.join('\r\n');
+};
+const evICS = e => buildVEvent({ ...e, uid:'ev-' + e.id, title:`${evCatLabel(e.cat).split(' ')[0]} ${e.title}`, start:e.date, end:addDays(e.date, spanOf(e)), desc:e.note });
+exportEventICS = id => { const e = arr('events').find(x => x.id === id); if (e) downloadICS(`${e.title}.ics`, [evICS(e)]); };
+exportAllICS = () => {
+  const v = [...arr('events').map(evICS), ...arr('trips').map(t => buildVEvent({ uid:'tr-' + t.id, title:`${t.icon || '✈️'} ${t.title}`, start:t.start, end:t.end, location:t.place, desc:tripText(t) })), ...periodPredStarts().map(ds => buildVEvent({ uid:'pp-' + ds, title:'🌸 預測經期開始', start:ds }))];
+  if (!v.length) return toast('沒有可匯出的行程'); downloadICS('大耳狗手帳.ics', v);
+};
+
+/* ---------- 搜尋 ---------- */
+const _search = runSearch;
+runSearch = q => {
+  _search(q); const k = q.trim().toLowerCase(); if (!k) return;
+  const extra = arr('events').filter(e => !(e.title + ' ' + (e.note || '')).toLowerCase().includes(k) && [e.location, whoText(e), ...(e.comments || []).map(c => c.text)].join(' ').toLowerCase().includes(k));
+  if (extra.length) { const o = $('gs-res'); if (o.querySelector('.empty')) o.innerHTML = ''; o.insertAdjacentHTML('beforeend', extra.slice(0, 20).map(e => evItem(e, e.date)).join('')); }
+};
+
+/* ---------- 同步：待辦＋留言合併 ---------- */
+const _merge = mergeRemotePayload;
+mergeRemotePayload = p => {
+  ensure();
+  const all = new Map();
+  [...state.events.family, ...(Array.isArray(p.events) ? p.events : [])].forEach(e => { if (e) (e.comments || []).forEach(c => { if (!all.has(e.id)) all.set(e.id, new Map()); all.get(e.id).set(c.id, c); }); });
+  const before = state.events.family.reduce((n, e) => n + (e.comments || []).length, 0);
+  let changed = _merge(p);
+  state.events.family.forEach(e => { if (all.has(e.id)) e.comments = [...all.get(e.id).values()].sort((a, b) => a.at - b.at); });
+  if (state.events.family.reduce((n, e) => n + (e.comments || []).length, 0) !== before) changed = true;
+  state.deletedMemos = [...new Set([...state.deletedMemos, ...(p.deletedMemos || [])])].slice(-200);
+  const r = mergeListById(state.memos, p.memos, state.deletedMemos);
+  state.memos = r.merged; return changed || r.changed;
+};
+pushAllNow = silent => {
+  if (!state.sync || !state.sync.enabled) { if (!silent) toast('請先在「設定」開啟夫妻同步'); return; }
+  if (!mqttClient || !mqttConnected) { initCoupleSync(); if (!silent) toast('正在重新連線…'); return; }
+  ensure();
+  const p = { sender:mqttClient.options.clientId, updatedAt:Date.now(), notes:state.notes.family, events:state.events.family, trips:state.trips.family, memos:state.memos, deletedNotes:state.deletedNotes, deletedEvents:state.deletedEvents, deletedTrips:state.deletedTrips, deletedMemos:state.deletedMemos };
+  mqttClient.publish(syncTopic(), JSON.stringify(p), { qos:1, retain:true }, err => { if (!err) setSyncStatus(`已同步給另一半（${new Date().toTimeString().slice(0, 5)}）`, 'ok'); if (!silent) toast(err ? '⚠️ 同步失敗' : '☁️ 已同步'); });
+};
+
+/* ---------- 定時通知（網頁開著時） ---------- */
+const fired = new Set();
+setInterval(() => {
+  const now = Date.now(), today = fmt(new Date());
+  [today, addDays(today, 1)].forEach(ds => arr('events').forEach(e => {
+    if (!e.time || e.alarm == null || e.alarm === '' || !startsOn(e, ds)) return;
+    const [h, m] = e.time.split(':').map(Number), at = parseD(ds).setHours(h, m) - Number(e.alarm) * 60000, k = e.id + at;
+    if (now >= at && now - at < 120000 && !fired.has(k)) { fired.add(k); sysNotify('⏰ ' + e.title, `${ds} ${e.time}`); toast(`⏰ ${e.time} ${e.title}`); }
+  }));
+}, 20000);
+
+renderAll();
+</script>
+<style id="period7-style">
+  #cal-days .day.p1, .legend i.k1 { background:#F0527A; }
+  #cal-days .day.p2, .legend i.k2 { background:#FFC2D2; }
+  #cal-days .day.p1 .solar:not(x), #cal-days .day.p1 .lunar { color:#fff; }
+  #cal-days .day.p2 .solar, #cal-days .day.p2 .lunar { color:#8C2342; }
+  #cal-days .day.p1 .pmark, #cal-days .day.p2 .pmark { top:auto; bottom:4px; right:50%; transform:translateX(50%); white-space:nowrap; font-size:9px; font-weight:900; background:#fff; color:#C2285A; border-radius:6px; padding:1px 3px; }
+  [data-theme="dark"] #cal-days .day.p2 { background:#6E3448; }
+  [data-theme="dark"] #cal-days .day.p2 .solar, [data-theme="dark"] #cal-days .day.p2 .lunar { color:#FFD9E3; }
+  .p-act { display:flex; gap:6px; flex-wrap:wrap; margin:-2px 0 10px; }
+</style>
+<script id="period7">
+/* ================= 經期：自動帶出天數、修改、刪除 ================= */
+const autoEnd = s => addDays(s, state.period.len - 1);
+function initPeriod7() {
+  ensure();
+  if (state.prefs.p7) return;
+  state.period.len = 7;
+  state.period.records.forEach(r => { if (!r.end) r.end = autoEnd(r.start); });
+  state.prefs.p7 = true; saveState(true);
+}
+initPeriod7();
+const overlap = (s, e, skip) => state.period.records.find(r => r.id !== skip && r.start <= e && (r.end || autoEnd(r.start)) >= s);
+function refreshAfter() { persist(true); if (ui.fromDay && $('sheet').classList.contains('on')) openDay(ui.fromDay); }
+function setPeriodStart(ds) {
+  const end = autoEnd(ds);
+  const near = state.period.records.find(r => Math.abs(diffDays(r.start, ds)) < 15);
+  if (near) {
+    if (near.start === ds) return toast('這天已經是第一天了');
+    if (!confirm(`要把 ${near.start} 開始的紀錄，改成從 ${ds} 開始嗎？`)) return;
+    if (overlap(ds, end, near.id)) return toast('和另一筆紀錄重疊，請先刪除那一筆');
+    Object.assign(near, { start: ds, end });
+  } else state.period.records.push({ id: uid(), start: ds, end, flow: '普通', symptoms: [], note: '' });
+  refreshAfter(); toast(`🌸 已標記 ${ds.slice(5)} ~ ${end.slice(5)}`);
+}
+function setPeriodEnd(id, ds) {
+  const r = state.period.records.find(x => x.id === id); if (!r) return;
+  r.end = ds; refreshAfter(); toast(`✅ 結束日改為 ${ds.slice(5)}`);
+}
+function delPeriod(id) {
+  const r = state.period.records.find(x => x.id === id); if (!r) return;
+  if (!confirm(`確定刪除 ${r.start} 開始的經期紀錄？`)) return;
+  state.period.records = state.period.records.filter(x => x.id !== id);
+  refreshAfter(); toast('已刪除經期紀錄');
+}
+function clearPeriods() {
+  if (!state.period.records.length) return toast('目前沒有紀錄');
+  if (!confirm(`確定刪除全部 ${state.period.records.length} 筆經期紀錄？無法復原。`)) return;
+  state.period.records = []; refreshAfter(); toast('已清除全部經期紀錄');
+}
+
+openPeriodForm = (id, date) => {
+  const r = id ? state.period.records.find(x => x.id === id) : null;
+  openForm({
+    title: r ? '修改經期紀錄' : '記錄經期',
+    fields: [
+      { key: 'start', label: '第一天', type: 'date', half: true, req: true },
+      { key: 'end', label: `結束日（空白＝自動 ${state.period.len} 天）`, type: 'date', half: true },
+      { key: 'flow', label: '流量', type: 'chips', options: FLOWS.map(f => ({ v: f, l: f })) },
+      { key: 'symptoms', label: '不舒服症狀（可複選）', type: 'members', options: SYMPTOMS },
+      { key: 'note', label: '備註', type: 'textarea' }
+    ],
+    values: r ? { ...r } : { start: date || ui.sel, end: '', flow: '普通', symptoms: [] },
+    save: v => {
+      const moved = r && v.start !== r.start && v.end === r.end;
+      if (!v.end || moved) v.end = autoEnd(v.start);
+      if (v.end < v.start) return '結束日不能早於第一天';
+      if (diffDays(v.start, v.end) > 14) return '經期天數看起來太長，請確認日期';
+      if (overlap(v.start, v.end, r && r.id)) return '日期和另一筆紀錄重疊，請先修改或刪除那一筆';
+      if (r) Object.assign(r, v); else state.period.records.push({ id: uid(), ...v });
+      persist(true);
+    },
+    del: r ? () => { state.period.records = state.period.records.filter(x => x.id !== id); persist(true); } : null
+  });
+};
+startPeriodToday = () => { const t = fmt(new Date()); if (periodDay(t).rec) return toast('今天已經在經期中囉'); setPeriodStart(t); };
+endPeriodToday = () => { const t = fmt(new Date()), r = periodDay(t).rec; if (!r) return toast('今天不在任何經期紀錄中'); setPeriodEnd(r.id, t); };
+
+const _pdetail = periodDetailHtml;
+periodDetailHtml = ds => {
+  const r = periodDay(ds).rec;
+  return _pdetail(ds) + (r
+    ? `<div class="p-act"><button class="mini" onclick="openPeriodForm('${r.id}')">✏️ 修改</button><button class="mini" onclick="setPeriodEnd('${r.id}','${ds}')">✅ 這天結束</button><button class="mini danger" onclick="delPeriod('${r.id}')">🗑 刪除這次經期</button></div>`
+    : `<div class="p-act"><button class="mini" onclick="setPeriodStart('${ds}')">🩸 設為經期第一天（自動帶 ${state.period.len} 天）</button></div>`);
+};
+const _detail = renderDayDetail;
+renderDayDetail = () => { _detail(); $('sel-detail').insertAdjacentHTML('beforeend', '<div style="margin-top:10px">' + periodDetailHtml(ui.sel) + '</div>'); };
+
+const _cal = renderCalendar;
+renderCalendar = () => {
+  initPeriod7(); _cal();
+  document.querySelectorAll('#cal-days .day[data-d]').forEach(el => {
+    const p = periodDay(el.dataset.d);
+    if (!p.rec) return;
+    el.classList.add(p.n === 1 ? 'p1' : 'p2');
+    el.querySelector('.pmark').textContent = '🌸' + p.n;
+  });
+};
+const _legend = document.querySelector('#tab-calendar .legend');
+[..._legend.children].find(x => x.textContent === '經期').outerHTML = '<span><i class="k1"></i>經期第1天</span><span><i class="k2"></i>經期第2天起</span>';
+
+const _period = renderPeriod;
+renderPeriod = () => {
+  initPeriod7(); _period();
+  const rs = [...periodCalc().recs].reverse();
+  [...$('p-list').children].forEach((el, i) => { if (rs[i]) el.insertAdjacentHTML('afterend', `<div class="p-act"><button class="mini" onclick="openPeriodForm('${rs[i].id}')">✏️ 修改</button><button class="mini danger" onclick="delPeriod('${rs[i].id}')">🗑 刪除</button></div>`); });
+  if (rs.length) $('p-list').insertAdjacentHTML('beforeend', '<button class="btn-ghost" onclick="clearPeriods()">🗑 清除全部經期紀錄</button>');
+};
+$('p-len').closest('.set-row').firstElementChild.textContent = '自動帶出天數（含第一天）';
+renderAll();
+</script>
+<style id="sky-style">
+  .sync-bar .mini { display:none; }
+  .sync-bar { border-radius:99px; background:var(--card); border:2px dashed var(--field-line); padding:9px 16px; }
+  .sync-bar .grow::before { content:'☁️ '; }
+  #sky { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+  #sky i { position:absolute; left:-90px; font-style:normal; opacity:.5; animation:sail linear infinite; }
+  @keyframes sail { to { transform:translateX(calc(100vw + 180px)); } }
+  .app { z-index:1; background:linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--bg) 82%,#FFD9E8)); }
+  .header { border-radius:0; padding-bottom:38px; }
+  .header::after { content:''; position:absolute; left:0; right:0; bottom:-1px; height:22px; pointer-events:none;
+    background:radial-gradient(circle at 50% 100%, var(--bg) 21px, transparent 22px) 0 100%/38px 22px repeat-x; }
+  .card { position:relative; border:2.5px solid #fff; border-radius:30px; }
+  [data-theme="dark"] .card { border-color:var(--line); }
+  .card::before { content:'☁️'; position:absolute; top:-13px; left:20px; font-size:22px; filter:drop-shadow(0 2px 3px var(--shadow)); pointer-events:none; }
+  .card:nth-of-type(even)::before { content:'⭐'; font-size:17px; left:auto; right:26px; top:-11px; }
+  .content { padding-top:20px; }
+  .btn-primary, .fab { background:linear-gradient(135deg,#9BDcff,#5FA8EE 65%,#B9A8F5); }
+  .sheet { background:linear-gradient(180deg,var(--soft),var(--card) 130px); }
+  .grip { width:auto; height:auto; background:none; text-align:center; line-height:1; }
+  .grip::after { content:'☁️'; font-size:20px; }
+  .empty::before { content:'🎈 ☁️ ✨'; display:block; font-size:24px; margin-bottom:4px; }
+  .toast { background:#fff; color:#2C5E8A; border:2px solid #9BDCFF; }
+  .puff { position:fixed; z-index:99; pointer-events:none; font-size:22px; animation:puff 1.2s ease-out forwards; }
+  @keyframes puff { to { transform:translate(var(--x),-150px) scale(1.4) rotate(40deg); opacity:0; } }
+</style>
+<script id="auto-sync">
+/* ================= 全自動同步 ================= */
+const DIRTY = 'cinnamoroll_sync_dirty';
+let dirtySeq = 0, connectedSince = 0, lastInit = Date.now(), lastRoom = syncTopic();
+let dirty = false; try { dirty = localStorage.getItem(DIRTY) === '1'; } catch (e) { }
+function setDirty(v) { dirty = v; try { localStorage.setItem(DIRTY, v ? '1' : ''); } catch (e) { } }
+const _init = initCoupleSync;
+initCoupleSync = () => {
+  if (mqttClient && !mqttConnected && lastRoom === syncTopic() && Date.now() - lastInit < 9000) return;
+  lastInit = Date.now(); lastRoom = syncTopic(); connectedSince = 0; mqttConnected = false; _init();
+};
+pushAllNow = silent => {
+  if (!state.sync || !state.sync.enabled) return;
+  if (!mqttClient || !mqttConnected) { setSyncStatus('已存在手機，連上網路後自動同步', 'busy'); initCoupleSync(); return; }
+  ensure();
+  const seq = dirtySeq;
+  const p = { sender: mqttClient.options.clientId, updatedAt: Date.now(), notes: state.notes.family, events: state.events.family, trips: state.trips.family, memos: state.memos, deletedNotes: state.deletedNotes, deletedEvents: state.deletedEvents, deletedTrips: state.deletedTrips, deletedMemos: state.deletedMemos };
+  setSyncStatus('自動同步中…', 'busy');
+  mqttClient.publish(syncTopic(), JSON.stringify(p), { qos: 1, retain: true }, err => {
+    if (err) return setSyncStatus('同步沒成功，稍後自動重試', 'busy');
+    if (seq === dirtySeq) setDirty(false);
+    setSyncStatus(`已自動同步 ✓（${new Date().toTimeString().slice(0, 5)}）`, 'ok');
+  });
+};
+scheduleAllSync = () => { dirtySeq++; setDirty(true); clearTimeout(_syncTimer); _syncTimer = setTimeout(() => pushAllNow(true), 600); };
+function syncTick() {
+  if (!state.sync || !state.sync.enabled || document.hidden) return;
+  if (!mqttConnected) { connectedSince = 0; if (Date.now() - lastInit > 15000) initCoupleSync(); return; }
+  if (!connectedSince) connectedSince = Date.now();
+  /* 連上後先等 2.5 秒收另一半的資料，再補傳本機尚未送出的變更 */
+  else if (dirty && Date.now() - connectedSince > 2500) pushAllNow(true);
+}
+setInterval(syncTick, 1500);
+window.addEventListener('online', () => { lastInit = 0; initCoupleSync(); });
+document.addEventListener('visibilitychange', () => { if (dirty && mqttConnected) pushAllNow(true); });
+saveSyncSettings = () => {
+  const room = ($('set-sync-room').value || '').trim();
+  if (!room) return toast('請輸入夫妻同步暗號');
+  state.sync = { enabled: true, room }; saveState(false); applyTheme(); initCoupleSync(); toast('☁️ 已儲存，會自動同步');
+};
+$('set-sync-room').closest('.card').querySelector('.btn-primary').textContent = '儲存暗號';
+
+/* ================= 雲朵氛圍 ================= */
+document.body.insertAdjacentHTML('afterbegin', '<div id="sky" aria-hidden="true">' + [['☁️',8,60,46,0],['☁️',27,34,70,-30],['✨',40,20,55,-12],['☁️',55,52,62,-48],['🎈',68,26,80,-20],['☁️',82,40,52,-5],['⭐',92,16,66,-40]].map(([c,t,s,d,w]) => `<i style="top:${t}%;font-size:${s}px;animation-duration:${d}s;animation-delay:${w}s">${c}</i>`).join('') + '</div>');
+function puff() {
+  ['☁️','✨','💙','⭐','🩷','☁️'].forEach((c, i) => {
+    const s = document.createElement('span'); s.className = 'puff'; s.textContent = c;
+    s.style.cssText = `left:${40 + i * 4}%;bottom:110px;--x:${(i - 2.5) * 36}px`;
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1300);
+  });
+}
+const _submit = submitSheet;
+submitSheet = () => { const before = $('sheet-title').textContent; _submit(); if (!$('sheet').classList.contains('on') || $('sheet-title').textContent !== before) puff(); };
+const _quick = quickAdd;
+quickAdd = ds => { const ok = $('q-add').value.trim(); _quick(ds); if (ok) puff(); };
+document.querySelectorAll('.sheet-actions .btn-primary').forEach(b => b.textContent = '☁️ 儲存');
+renderAll();
+</script>
+<script id="chime">
+/* ================= 提醒鈴聲 ================= */
+let actx = null, ringTimer = null, pendingRing = false;
+function audio() {
+  const C = window.AudioContext || window.webkitAudioContext;
+  if (!C) return null;
+  return actx || (actx = new C());
+}
+function chime() {
+  const a = audio();
+  if (!a) return;
+  if (a.state !== 'running') {
+    pendingRing = true;
+    a.resume().then(() => {
+      if (pendingRing && a.state === 'running') {
+        pendingRing = false;
+        playChimeNow(a);
+      }
+    }).catch(() => {});
+    return;
+  }
+  playChimeNow(a);
+}
+function playChimeNow(a) {
+  [1047, 1319, 1568, 2093, 1568, 2093].forEach((f, i) => {
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + i * 0.18;
+    o.type = 'sine';
+    o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.35, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+    o.connect(g).connect(a.destination);
+    o.start(t);
+    o.stop(t + 0.6);
+  });
+  window.__rings = (window.__rings || 0) + 1;
+}
+/* 瀏覽器規定要先點過畫面才能出聲 */
+['pointerdown', 'keydown'].forEach(n => document.addEventListener(n, () => {
+  const a = audio();
+  if (!a) return;
+  a.resume().then(() => {
+    if (pendingRing) {
+      pendingRing = false;
+      ring(1);
+    }
+  }).catch(() => {});
+}, true));
+function stopRing() {
+  clearInterval(ringTimer);
+  pendingRing = false;
+  if (navigator.vibrate) try { navigator.vibrate(0); } catch (e) {}
+}
+function ring(times) {
+  if (state.prefs.sound === false) return;
+  stopRing();
+  let n = 0;
+  const once = () => {
+    chime();
+    if (navigator.vibrate) try { navigator.vibrate([300, 150, 300]); } catch (e) {}
+    if (++n >= times) clearInterval(ringTimer);
+  };
+  ringTimer = setInterval(once, 2000);
+  once();
+}
+const _notifyS = sysNotify;
+sysNotify = (title, body) => {
+  _notifyS(title, body);
+  const timed = title.startsWith('⏰ ');
+  ring(timed ? 15 : 1);
+  if (timed && !$('sheet').classList.contains('on')) {
+    showSheet('⏰ 時間到囉', `<div class="p-big"><b>${esc(title.slice(2))}</b><span>${esc(body)}</span></div><button class="btn-primary" onclick="closeSheet()">知道了，停止鈴聲 ☁️</button>`);
+  }
+};
+const _showRemindersS = showReminders;
+showReminders = (force) => {
+  const list = collectReminders();
+  const urgent = list.filter(x => x.i <= 1);
+  _showRemindersS(force);
+  if (!force && urgent.length && state.prefs.sound !== false) {
+    ring(1);
+  }
+};
+const _closeS = closeSheet;
+closeSheet = () => { stopRing(); _closeS(); };
+$('mask').onclick = () => closeSheet();
+$('sheet').querySelector('.sheet-head button').onclick = () => closeSheet();
+$('tab-settings').insertAdjacentHTML('afterbegin', `<div class="card"><div class="card-title">🔔 提醒鈴聲</div>
+  <div class="set-row"><span>開啟鈴聲與震動</span><button class="switch" id="sw-sound" onclick="state.prefs.sound=state.prefs.sound===false;saveState(true);stopRing();renderSettings()"></button></div>
+  <button class="btn-ghost" style="margin-top:10px" onclick="state.prefs.sound===false?toast('請先開啟鈴聲'):ring(1)">🎵 試聽鈴聲</button>
+  <div class="sub" style="margin-top:8px">行程的「時間到前通知」要選準時或提前幾分鐘才會響；今天或明天有提醒時，開啟或切回分頁也會提示。網頁需保持開啟。</div></div>`);
+const _settingsS = renderSettings;
+renderSettings = () => { _settingsS(); $('sw-sound').classList.toggle('on', state.prefs.sound !== false); };
+renderAll();
+</script>
+<script id="sound-btn">
+function openSound() {
+  const on = state.prefs.sound !== false;
+  showSheet('🔊 提醒鈴聲', `<div class="set-row"><span>開啟鈴聲與震動</span><button class="switch ${on ? 'on' : ''}" onclick="state.prefs.sound=state.prefs.sound===false;saveState(true);openSound()"></button></div>
+  <button class="btn-primary" style="margin-top:12px" onclick="state.prefs.sound===false?toast('請先開啟鈴聲'):ring(1)">🎵 試聽鈴聲</button>
+  <div class="sub" style="margin-top:10px;line-height:1.7">行程要填「開始時間」，並把「時間到前通知」選成準時或提前幾分鐘，時間到才會響。網頁需保持開啟，手機要開媒體音量。</div>`);
+}
+const hb = document.querySelector('.hd-btns:not(.left)');
+hb.insertAdjacentHTML('afterbegin', '<button class="icon-btn" onclick="openSound()" title="鈴聲" aria-label="鈴聲">🔊</button>');
+$('app-ver').textContent = '版本 1206-10';
 </script>
 </body>
 </html>
